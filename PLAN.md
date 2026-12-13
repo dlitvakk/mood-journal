@@ -60,6 +60,7 @@ protocol MoodRepository: AnyObject {
     func add(_ entry: MoodEntry)
     func update(_ entry: MoodEntry)   // unknown id is ignored
     func delete(id: UUID)             // unknown id is ignored
+    func deleteAll()                  // one empty list is published; nothing if already empty
 }
 ```
 

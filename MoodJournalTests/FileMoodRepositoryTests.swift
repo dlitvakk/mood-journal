@@ -193,6 +193,44 @@ final class FileMoodRepositoryTests: XCTestCase {
         XCTAssertFalse(exists(fileURL))
     }
 
+    func testDeleteAllPersistsAcrossANewInstance() {
+        let sut = makeSUT()
+        sut.add(TestSupport.entry(daysAgo: 1))
+        sut.add(TestSupport.entry(daysAgo: 0))
+        sut.deleteAll()
+        XCTAssertEqual(reloaded(), [])
+    }
+
+    func testDeleteAllPublishesOneEmptyListAndSavesItOnce() throws {
+        try writeEntries([TestSupport.entry(daysAgo: 2), TestSupport.entry(daysAgo: 1), TestSupport.entry(daysAgo: 0)])
+        let sut = makeSUT()
+        var received: [[MoodEntry]] = []
+        let cancellable = sut.entriesPublisher.sink { received.append($0) }
+        sut.deleteAll()
+        queue.sync {}
+        cancellable.cancel()
+        XCTAssertEqual(received.count, 2)
+        XCTAssertEqual(received.last, [])
+    }
+
+    func testDeleteAllLeavesAValidEmptyFileAndNoCorruptCopy() throws {
+        try writeEntries([TestSupport.entry()])
+        let sut = makeSUT()
+        sut.deleteAll()
+        queue.sync {}
+        XCTAssertTrue(exists(fileURL))
+        XCTAssertEqual(try Data(contentsOf: fileURL), Data("[]".utf8))
+        XCTAssertEqual(reloaded(), [])
+        XCTAssertFalse(exists(corruptURL))
+    }
+
+    func testDeleteAllOnEmptyRepositoryWritesNothing() {
+        let sut = makeSUT()
+        sut.deleteAll()
+        queue.sync {}
+        XCTAssertFalse(exists(fileURL))
+    }
+
     func testMissingParentFolderIsCreatedOnFirstWrite() {
         let nested = folder.appendingPathComponent("a/b/entries.json")
         let sut = makeSUT(fileURL: nested)

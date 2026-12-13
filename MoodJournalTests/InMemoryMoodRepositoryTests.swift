@@ -117,4 +117,29 @@ final class InMemoryMoodRepositoryTests: XCTestCase {
         XCTAssertEqual(received.count, 1)
         XCTAssertEqual(received.first?.first, newest)
     }
+
+    func testDeleteAllPublishesOneEmptyList() {
+        let sut = makeSUT([TestSupport.entry(daysAgo: 2), TestSupport.entry(daysAgo: 1), TestSupport.entry(daysAgo: 0)])
+        var received: [[MoodEntry]] = []
+        sut.entriesPublisher.sink { received.append($0) }.store(in: &cancellables)
+        sut.deleteAll()
+        XCTAssertEqual(received.count, 2)
+        XCTAssertEqual(received.last, [])
+    }
+
+    func testDeleteAllOnEmptyRepositoryPublishesNothing() {
+        let sut = makeSUT()
+        var received: [[MoodEntry]] = []
+        sut.entriesPublisher.sink { received.append($0) }.store(in: &cancellables)
+        sut.deleteAll()
+        XCTAssertEqual(received, [[]])
+    }
+
+    func testEntryAddedAfterDeleteAllIsTheOnlyOne() {
+        let sut = makeSUT([TestSupport.entry(daysAgo: 1)])
+        sut.deleteAll()
+        let entry = TestSupport.entry()
+        sut.add(entry)
+        XCTAssertEqual(latest(sut), [entry])
+    }
 }

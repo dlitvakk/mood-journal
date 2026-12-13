@@ -29,6 +29,11 @@ final class InMemoryMoodRepository: MoodRepository {
         publish(entries.filter { $0.id != id })
     }
 
+    func deleteAll() {
+        guard !subject.value.isEmpty else { return }
+        publish([])
+    }
+
     private func publish(_ entries: [MoodEntry]) {
         subject.send(Self.sorted(entries))
     }

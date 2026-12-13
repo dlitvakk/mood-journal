@@ -39,6 +39,11 @@ final class FileMoodRepository: MoodRepository {
         publish(entries.filter { $0.id != id })
     }
 
+    func deleteAll() {
+        guard !subject.value.isEmpty else { return }
+        publish([])
+    }
+
     private func publish(_ entries: [MoodEntry]) {
         let snapshot = Self.sorted(entries)
         subject.send(snapshot)

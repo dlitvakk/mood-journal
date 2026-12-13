@@ -2,8 +2,8 @@
 
 ## 1. Reminder settings store
 
-- [ ] 1.1 Write the tests first: `SettingsStore` defaults (off, 20:00), saved values survive a new store on the same `UserDefaults` suite, in-memory store behaves the same; see them fail
-- [ ] 1.2 Add `ReminderTime`, the `SettingsStore` protocol, `UserDefaultsSettingsStore` and `InMemorySettingsStore`; verify the tests pass
+- [x] 1.1 Write the tests first: `SettingsStore` defaults (off, 20:00), saved values survive a new store on the same `UserDefaults` suite, in-memory store behaves the same; see them fail
+- [x] 1.2 Add `ReminderTime`, the `SettingsStore` protocol, `UserDefaultsSettingsStore` and `InMemorySettingsStore`; verify the tests pass
 
 ## 2. Notification scheduling
 

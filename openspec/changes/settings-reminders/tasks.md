@@ -17,8 +17,8 @@
 
 ## 4. Settings screen
 
-- [ ] 4.1 Write the tests first: switch and picker reflect the stored state, the picker row appears and disappears with the switch, a denial resets the switch and presents the explanation alert, the delete button presents the destructive confirmation and calls the view model only after confirming, identifiers are set, the controller is released without leaking; see them fail
-- [ ] 4.2 Implement `SettingsViewController` (inset-grouped table, rounded fonts, Dynamic Type); verify the tests pass
+- [x] 4.1 Write the tests first: switch and picker reflect the stored state, the picker row appears and disappears with the switch, a denial resets the switch and presents the explanation alert, the delete button presents the destructive confirmation and calls the view model only after confirming, identifiers are set, the controller is released without leaking; see them fail
+- [x] 4.2 Implement `SettingsViewController` (inset-grouped table, rounded fonts, Dynamic Type); verify the tests pass
 
 ## 5. Wiring and verification
 

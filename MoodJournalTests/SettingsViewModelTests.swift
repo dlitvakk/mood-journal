@@ -3,32 +3,6 @@ import XCTest
 @testable import MoodJournal
 
 final class SettingsViewModelTests: XCTestCase {
-    private final class FakeScheduler: NotificationScheduling {
-        var grants = true
-        var answersImmediately = true
-        private(set) var pendingAnswers: [(Bool) -> Void] = []
-        private(set) var scheduled: [ReminderTime] = []
-        private(set) var cancelCount = 0
-        private(set) var authorizationRequests = 0
-
-        func requestAuthorization(completion: @escaping (Bool) -> Void) {
-            authorizationRequests += 1
-            if answersImmediately { completion(grants) } else { pendingAnswers.append(completion) }
-        }
-
-        func scheduleDailyReminder(at time: ReminderTime) { scheduled.append(time) }
-        func cancelDailyReminder() { cancelCount += 1 }
-    }
-
-    private final class SpyRepository: MoodRepository {
-        private(set) var deleteAllCount = 0
-        var entriesPublisher: AnyPublisher<[MoodEntry], Never> { Just([]).eraseToAnyPublisher() }
-        func add(_ entry: MoodEntry) {}
-        func update(_ entry: MoodEntry) {}
-        func delete(id: UUID) {}
-        func deleteAll() { deleteAllCount += 1 }
-    }
-
     private var cancellables = Set<AnyCancellable>()
 
     override func tearDown() {
@@ -39,14 +13,14 @@ final class SettingsViewModelTests: XCTestCase {
     private struct Fixture {
         let sut: SettingsViewModel
         let store: InMemorySettingsStore
-        let scheduler: FakeScheduler
-        let repository: SpyRepository
+        let scheduler: FakeNotificationScheduler
+        let repository: SpyMoodRepository
     }
 
     private func makeFixture(reminder: ReminderSettings = .default) -> Fixture {
         let store = InMemorySettingsStore(reminder: reminder)
-        let scheduler = FakeScheduler()
-        let repository = SpyRepository()
+        let scheduler = FakeNotificationScheduler()
+        let repository = SpyMoodRepository()
         let sut = SettingsViewModel(store: store, scheduler: scheduler, repository: repository)
         trackForMemoryLeaks(sut)
         return Fixture(sut: sut, store: store, scheduler: scheduler, repository: repository)
@@ -145,9 +119,9 @@ final class SettingsViewModelTests: XCTestCase {
 
     func testLateAnswerAfterTheViewModelIsGoneDoesNothing() {
         let store = InMemorySettingsStore()
-        let scheduler = FakeScheduler()
+        let scheduler = FakeNotificationScheduler()
         scheduler.answersImmediately = false
-        var sut: SettingsViewModel? = SettingsViewModel(store: store, scheduler: scheduler, repository: SpyRepository())
+        var sut: SettingsViewModel? = SettingsViewModel(store: store, scheduler: scheduler, repository: SpyMoodRepository())
         weak var weakSUT = sut
         sut?.setReminder(enabled: true)
         sut = nil

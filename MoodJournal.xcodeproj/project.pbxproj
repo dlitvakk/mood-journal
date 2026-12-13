@@ -16,6 +16,7 @@
 		366242B9F3317576AB06E7EE /* ModelsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72EF5DAE63BB192FFD370B7F /* ModelsTests.swift */; };
 		39337FA5C2BD1B829FB2981D /* ThemeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4FC82C7D61EF362AE79C48 /* ThemeTests.swift */; };
 		4242036104CDA0E9539BA7A5 /* TestHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 307A4853C30CB40633CC2F78 /* TestHelpers.swift */; };
+		43CD7957A852677EACCDBA4F /* SettingsTestDoubles.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11225080F27DBBB0C28980A /* SettingsTestDoubles.swift */; };
 		4FC5984658D8DCBA9AC82F8B /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11DB9A2D1B9CE4ED6C25A187 /* SceneDelegate.swift */; };
 		57D275E77C7C10033D4B19D2 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AFD1D087502345CB06042AF /* SettingsStore.swift */; };
 		61F026436B002D90446DD840 /* SampleDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 024C81E244E20E28B595240E /* SampleDataTests.swift */; };
@@ -23,7 +24,9 @@
 		6D38F5E00F436611118E6814 /* SettingsViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 065D50701CFEDFFFAE410ED8 /* SettingsViewModelTests.swift */; };
 		6EB83D98F990385E965406E2 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA5475DB6B1C3237CF17C709 /* AppDelegate.swift */; };
 		845B8E86520D20CF0E598776 /* NotificationScheduling.swift in Sources */ = {isa = PBXBuildFile; fileRef = A06A2FAE4500D873CA8E5DDB /* NotificationScheduling.swift */; };
+		87E4E8F70D7810AEDA89F035 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60439CF28C6BD9C0B2C6CC66 /* SettingsViewController.swift */; };
 		9867F60694AD43273A3C733F /* PlaceholderViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0D628CE50C5BCD0DD72685 /* PlaceholderViewController.swift */; };
+		9F1D92549F209585F6B07A8F /* SettingsViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A091255C80287A6C6900DD65 /* SettingsViewControllerTests.swift */; };
 		A18008010ECBE0F0119BE869 /* FileMoodRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF0DB26983C82F99AA38602 /* FileMoodRepository.swift */; };
 		A18A08A8C329BAE84E988496 /* MoodTag.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED5F32D3110E969D4E606978 /* MoodTag.swift */; };
 		A3A5516915FFD5AC1F3CBBC5 /* FileMoodRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96396960AC992CC1B8E76114 /* FileMoodRepositoryTests.swift */; };
@@ -74,6 +77,7 @@
 		5697F92164CFA938B2C5B881 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		582FD6FAF91D25304F2E0ABF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		5C103BC4FA532A2A3F2212B7 /* Mood.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mood.swift; sourceTree = "<group>"; };
+		60439CF28C6BD9C0B2C6CC66 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
 		62421AD0547E9BE8912C8077 /* InMemoryMoodRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InMemoryMoodRepositoryTests.swift; sourceTree = "<group>"; };
 		66AE69221B2EB02BB91098E2 /* TabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarController.swift; sourceTree = "<group>"; };
 		6AFD1D087502345CB06042AF /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
@@ -89,7 +93,9 @@
 		96396960AC992CC1B8E76114 /* FileMoodRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileMoodRepositoryTests.swift; sourceTree = "<group>"; };
 		9C24AB30EB49F828A8317E77 /* AppLaunchUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLaunchUITests.swift; sourceTree = "<group>"; };
 		A06A2FAE4500D873CA8E5DDB /* NotificationScheduling.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationScheduling.swift; sourceTree = "<group>"; };
+		A091255C80287A6C6900DD65 /* SettingsViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewControllerTests.swift; sourceTree = "<group>"; };
 		AA5475DB6B1C3237CF17C709 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		C11225080F27DBBB0C28980A /* SettingsTestDoubles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTestDoubles.swift; sourceTree = "<group>"; };
 		DC70BE57014EBC256E227082 /* MoodJournal.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MoodJournal.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DE4FC82C7D61EF362AE79C48 /* ThemeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeTests.swift; sourceTree = "<group>"; };
 		ED5F32D3110E969D4E606978 /* MoodTag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodTag.swift; sourceTree = "<group>"; };
@@ -138,6 +144,7 @@
 		5F720807A1E08B62469ED822 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
+				60439CF28C6BD9C0B2C6CC66 /* SettingsViewController.swift */,
 				F70B9AC9E5974DA23A037122 /* SettingsViewModel.swift */,
 			);
 			path = Settings;
@@ -235,6 +242,8 @@
 				6BF55BD975C4276017DD4B32 /* NotificationSchedulerTests.swift */,
 				024C81E244E20E28B595240E /* SampleDataTests.swift */,
 				95E9711B8820A670002C7415 /* SettingsStoreTests.swift */,
+				C11225080F27DBBB0C28980A /* SettingsTestDoubles.swift */,
+				A091255C80287A6C6900DD65 /* SettingsViewControllerTests.swift */,
 				065D50701CFEDFFFAE410ED8 /* SettingsViewModelTests.swift */,
 				2CCF27CDA39A39ADA336343C /* TabBarControllerTests.swift */,
 				307A4853C30CB40633CC2F78 /* TestHelpers.swift */,
@@ -368,6 +377,8 @@
 				CAB248464DE04A50526465C3 /* NotificationSchedulerTests.swift in Sources */,
 				61F026436B002D90446DD840 /* SampleDataTests.swift in Sources */,
 				BFD4C19240FF09A9DA16838B /* SettingsStoreTests.swift in Sources */,
+				43CD7957A852677EACCDBA4F /* SettingsTestDoubles.swift in Sources */,
+				9F1D92549F209585F6B07A8F /* SettingsViewControllerTests.swift in Sources */,
 				6D38F5E00F436611118E6814 /* SettingsViewModelTests.swift in Sources */,
 				6B68E0682083391CD5933A02 /* TabBarControllerTests.swift in Sources */,
 				4242036104CDA0E9539BA7A5 /* TestHelpers.swift in Sources */,
@@ -394,6 +405,7 @@
 				D6AD4F2228972E3B31A2F62B /* SampleData.swift in Sources */,
 				4FC5984658D8DCBA9AC82F8B /* SceneDelegate.swift in Sources */,
 				57D275E77C7C10033D4B19D2 /* SettingsStore.swift in Sources */,
+				87E4E8F70D7810AEDA89F035 /* SettingsViewController.swift in Sources */,
 				C730EF0AC3DC85FE1E945FF0 /* SettingsViewModel.swift in Sources */,
 				A90BC43A5A16F2EBC085DFA7 /* TabBarController.swift in Sources */,
 				DAE7E2FE47ED6A9561B1FD80 /* Theme.swift in Sources */,

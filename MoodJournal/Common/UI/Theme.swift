@@ -15,10 +15,15 @@ enum Theme {
         static let card: CGFloat = 20
     }
 
-    static let accent: UIColor = .dynamic(light: (0.10, 0.52, 0.52), dark: (0.36, 0.80, 0.76))
+    static let accent: UIColor = .dynamic(light: rgb(106, 90, 224), dark: rgb(154, 141, 255))
+    static let onAccent: UIColor = .dynamic(light: rgb(255, 255, 255), dark: rgb(28, 28, 30))
 
     static let background: UIColor = .systemGroupedBackground
     static let card: UIColor = .secondarySystemGroupedBackground
+
+    private static func rgb(_ red: CGFloat, _ green: CGFloat, _ blue: CGFloat) -> UIColor.RGB {
+        (red / 255, green / 255, blue / 255)
+    }
 }
 
 extension UIFont {

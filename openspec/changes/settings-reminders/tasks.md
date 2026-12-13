@@ -12,8 +12,8 @@
 
 ## 3. Settings view model
 
-- [ ] 3.1 Write the tests first with fake store, scheduler and repository: initial state, turning on (granted and denied), turning off, changing the time while on and off, delete all calls the repository once; see them fail
-- [ ] 3.2 Implement `SettingsViewModel` with the state publisher, the event publisher and weak captures; verify the tests pass
+- [x] 3.1 Write the tests first with fake store, scheduler and repository: initial state, turning on (granted and denied), turning off, changing the time while on and off, delete all calls the repository once; see them fail
+- [x] 3.2 Implement `SettingsViewModel` with the state publisher, the event publisher and weak captures; verify the tests pass
 
 ## 4. Settings screen
 

@@ -20,6 +20,7 @@
 		57D275E77C7C10033D4B19D2 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AFD1D087502345CB06042AF /* SettingsStore.swift */; };
 		61F026436B002D90446DD840 /* SampleDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 024C81E244E20E28B595240E /* SampleDataTests.swift */; };
 		6B68E0682083391CD5933A02 /* TabBarControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CCF27CDA39A39ADA336343C /* TabBarControllerTests.swift */; };
+		6D38F5E00F436611118E6814 /* SettingsViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 065D50701CFEDFFFAE410ED8 /* SettingsViewModelTests.swift */; };
 		6EB83D98F990385E965406E2 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA5475DB6B1C3237CF17C709 /* AppDelegate.swift */; };
 		845B8E86520D20CF0E598776 /* NotificationScheduling.swift in Sources */ = {isa = PBXBuildFile; fileRef = A06A2FAE4500D873CA8E5DDB /* NotificationScheduling.swift */; };
 		9867F60694AD43273A3C733F /* PlaceholderViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0D628CE50C5BCD0DD72685 /* PlaceholderViewController.swift */; };
@@ -29,6 +30,7 @@
 		A90BC43A5A16F2EBC085DFA7 /* TabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66AE69221B2EB02BB91098E2 /* TabBarController.swift */; };
 		BB518F830BE247417395F3CE /* MoodRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA37291C44F2F40970E8F94 /* MoodRepository.swift */; };
 		BFD4C19240FF09A9DA16838B /* SettingsStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95E9711B8820A670002C7415 /* SettingsStoreTests.swift */; };
+		C730EF0AC3DC85FE1E945FF0 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F70B9AC9E5974DA23A037122 /* SettingsViewModel.swift */; };
 		C823D29F470A6BC057E2749A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 08BCF0651A4AC61A49B3A923 /* Assets.xcassets */; };
 		CAB248464DE04A50526465C3 /* NotificationSchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BF55BD975C4276017DD4B32 /* NotificationSchedulerTests.swift */; };
 		D59E9387E5CCC95C2916A49A /* MoodEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B98C99BA9C86C1EBD87C95A /* MoodEntry.swift */; };
@@ -58,6 +60,7 @@
 
 /* Begin PBXFileReference section */
 		024C81E244E20E28B595240E /* SampleDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleDataTests.swift; sourceTree = "<group>"; };
+		065D50701CFEDFFFAE410ED8 /* SettingsViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModelTests.swift; sourceTree = "<group>"; };
 		08BCF0651A4AC61A49B3A923 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		099F6EA7795F7AB3630184A8 /* AppDependencies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDependencies.swift; sourceTree = "<group>"; };
 		11DB9A2D1B9CE4ED6C25A187 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -91,6 +94,7 @@
 		DE4FC82C7D61EF362AE79C48 /* ThemeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeTests.swift; sourceTree = "<group>"; };
 		ED5F32D3110E969D4E606978 /* MoodTag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodTag.swift; sourceTree = "<group>"; };
 		ED73E103AF9788083BD22F8A /* MoodJournalUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MoodJournalUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F70B9AC9E5974DA23A037122 /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -129,6 +133,14 @@
 				30DB00DA12F1B7B8820C20E4 /* SampleData.swift */,
 			);
 			path = Data;
+			sourceTree = "<group>";
+		};
+		5F720807A1E08B62469ED822 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				F70B9AC9E5974DA23A037122 /* SettingsViewModel.swift */,
+			);
+			path = Settings;
 			sourceTree = "<group>";
 		};
 		782CFC7F5D4389102C81F65D /* Services */ = {
@@ -179,6 +191,7 @@
 		B798E7B8A6B00CC7EAAAABEF /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				5F720807A1E08B62469ED822 /* Settings */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -222,6 +235,7 @@
 				6BF55BD975C4276017DD4B32 /* NotificationSchedulerTests.swift */,
 				024C81E244E20E28B595240E /* SampleDataTests.swift */,
 				95E9711B8820A670002C7415 /* SettingsStoreTests.swift */,
+				065D50701CFEDFFFAE410ED8 /* SettingsViewModelTests.swift */,
 				2CCF27CDA39A39ADA336343C /* TabBarControllerTests.swift */,
 				307A4853C30CB40633CC2F78 /* TestHelpers.swift */,
 				DE4FC82C7D61EF362AE79C48 /* ThemeTests.swift */,
@@ -354,6 +368,7 @@
 				CAB248464DE04A50526465C3 /* NotificationSchedulerTests.swift in Sources */,
 				61F026436B002D90446DD840 /* SampleDataTests.swift in Sources */,
 				BFD4C19240FF09A9DA16838B /* SettingsStoreTests.swift in Sources */,
+				6D38F5E00F436611118E6814 /* SettingsViewModelTests.swift in Sources */,
 				6B68E0682083391CD5933A02 /* TabBarControllerTests.swift in Sources */,
 				4242036104CDA0E9539BA7A5 /* TestHelpers.swift in Sources */,
 				39337FA5C2BD1B829FB2981D /* ThemeTests.swift in Sources */,
@@ -379,6 +394,7 @@
 				D6AD4F2228972E3B31A2F62B /* SampleData.swift in Sources */,
 				4FC5984658D8DCBA9AC82F8B /* SceneDelegate.swift in Sources */,
 				57D275E77C7C10033D4B19D2 /* SettingsStore.swift in Sources */,
+				C730EF0AC3DC85FE1E945FF0 /* SettingsViewModel.swift in Sources */,
 				A90BC43A5A16F2EBC085DFA7 /* TabBarController.swift in Sources */,
 				DAE7E2FE47ED6A9561B1FD80 /* Theme.swift in Sources */,
 			);

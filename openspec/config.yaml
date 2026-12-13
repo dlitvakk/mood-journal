@@ -1,0 +1,36 @@
+schema: spec-driven
+
+context: |
+  Mood Journal: UIKit iOS 17+ app (Swift, no third-party libraries, no SwiftUI, no storyboards) built by four students.
+  Source of truth: PLAN.md (tasks A1-D4, shared contracts, accessibility ids, rules). README.md describes the product.
+  Course grading: UI, memory/concurrency, architecture, tests (coverage at least 50%, goal 70%), presentation.
+  Rules:
+  - MVVM with Combine. A ViewModel is a final class with @Published properties and never imports UIKit.
+  - Dependencies come through init and are created in AppDependencies. No singletons.
+  - Use [weak self] in every sink, DispatchQueue.async and stored closure. Subscriptions live in Set<AnyCancellable>. Delegates are weak.
+  - UI updates only on main (.receive(on: DispatchQueue.main)). File I/O and heavy computation run in the background.
+  - Contracts (Mood, MoodTag, MoodEntry, MoodRepository) change only through a dedicated change approved by everyone affected.
+  - Accessibility identifiers are taken exactly from PLAN.md. Support Dark Mode, Dynamic Type and VoiceOver labels; use system colors and SF Symbols.
+  - Do not write code comments unless the behavior is not self-explanatory.
+  - Branch names feat/<short-name>. Commits use Conventional Commits. Never add a Co-Authored-By line. Never commit or push without being asked.
+  - Tests: every view controller and ViewModel gets a trackForMemoryLeaks test. Tests run on the iPhone 17 simulator with xcodebuild.
+
+rules:
+  proposal:
+    - Name the PLAN.md task ids the change covers (for example A3) and the owner.
+    - State what is out of scope.
+  specs:
+    - Every requirement traces to PLAN.md or to an explicit decision recorded in the proposal.
+    - Include failure and empty-state scenarios and accessibility identifiers where a screen is involved.
+  design:
+    - Explain threading (which queue does what) and ownership of subscriptions for anything asynchronous.
+  tasks:
+    - Each task is small and verifiable with xcodebuild test.
+    - Write the tests first and watch them fail before implementing.
+
+operations:
+  apply:
+    guidance:
+      - Run the full test suite after each task group and report the real result.
+      - Do not add code comments except for non-obvious behavior.
+      - Do not commit.

@@ -2,8 +2,8 @@
 
 ## 1. Icon assets
 
-- [ ] 1.1 Write the test first: all four asset names (`TabToday`, `TabHistory`, `TabInsights`, `TabSettings`) resolve with `UIImage(named:)` and are template-rendered; run it with `xcodebuild test` and see it fail
-- [ ] 1.2 Add the four SVG image sets (24 x 24, 2-point round stroke, template rendering, vector preserved) to `Assets.xcassets`; verify the asset test passes and the app builds
+- [x] 1.1 Write the test first: all four asset names (`TabToday`, `TabHistory`, `TabInsights`, `TabSettings`) resolve with `UIImage(named:)` and are template-rendered; run it with `xcodebuild test` and see it fail
+- [x] 1.2 Add the four SVG image sets (24 x 24, 2-point round stroke, template rendering, vector preserved) to `Assets.xcassets`; verify the asset test passes and the app builds
 
 ## 2. Tab bar
 

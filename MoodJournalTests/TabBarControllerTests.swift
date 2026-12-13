@@ -33,6 +33,15 @@ final class TabBarControllerTests: XCTestCase {
         XCTAssertTrue(sut.viewControllers?.allSatisfy { $0.tabBarItem.image != nil } ?? false)
     }
 
+    func testTabIconAssetsExistAndAreRenderedAsTemplates() {
+        let bundle = Bundle(for: TabBarController.self)
+        for name in ["TabToday", "TabHistory", "TabInsights", "TabSettings"] {
+            let image = UIImage(named: name, in: bundle, compatibleWith: nil)
+            XCTAssertNotNil(image, "Missing asset \(name)")
+            XCTAssertEqual(image?.renderingMode, .alwaysTemplate, "\(name) must be a template image")
+        }
+    }
+
     func testPlaceholderLoadsItsViewWithoutLeaking() {
         let placeholder = PlaceholderViewController(title: "T", symbolName: "gearshape", message: "M")
         trackForMemoryLeaks(placeholder)

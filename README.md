@@ -41,7 +41,7 @@ ViewController  ──subscribes──▶  ViewModel  ──uses──▶  MoodR
 MoodJournal/
   App/            AppDelegate, SceneDelegate, AppDependencies, TabBarController
   Models/         Mood, MoodTag, MoodEntry
-  Data/           MoodRepository, InMemoryMoodRepository, SampleData
+  Data/           MoodRepository, FileMoodRepository, InMemoryMoodRepository, SampleData
   Services/       settings storage, notifications
   Common/UI/      shared theme and views
   Features/       Today, History, Insights, Settings
@@ -65,10 +65,13 @@ xcodebuild -project MoodJournal.xcodeproj -scheme MoodJournal \
   -destination 'platform=iOS Simulator,name=iPhone 17' -enableCodeCoverage YES test
 ```
 
+Entries are stored as JSON in `entries.json` in the app's Documents folder. If that file cannot be decoded it is renamed to `entries.corrupt.json` next to it and the app starts with an empty list.
+
 Launch arguments, used by UI tests and for demos:
 
 | Argument | Effect |
 |---|---|
+| none (normal launch) | entries are saved in `Documents/entries.json` |
 | `-uiTesting` | in-memory data, nothing is written to disk |
 | `-uiTesting -seedSampleData` | in-memory data pre-filled with 14 days of sample entries |
 

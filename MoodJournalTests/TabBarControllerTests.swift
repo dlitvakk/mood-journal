@@ -42,6 +42,17 @@ final class TabBarControllerTests: XCTestCase {
         }
     }
 
+    func testEachTabShowsItsCustomIconInOrder() {
+        let sut = makeSUT()
+        let bundle = Bundle(for: TabBarController.self)
+        let expected = ["TabToday", "TabHistory", "TabInsights", "TabSettings"]
+        let images = sut.viewControllers?.map(\.tabBarItem.image) ?? []
+        XCTAssertEqual(images.count, expected.count)
+        for (image, name) in zip(images, expected) {
+            XCTAssertEqual(image, UIImage(named: name, in: bundle, compatibleWith: nil), "Wrong icon, expected \(name)")
+        }
+    }
+
     func testPlaceholderLoadsItsViewWithoutLeaking() {
         let placeholder = PlaceholderViewController(title: "T", symbolName: "gearshape", message: "M")
         trackForMemoryLeaks(placeholder)

@@ -7,8 +7,8 @@
 
 ## 2. Notification scheduling
 
-- [ ] 2.1 Write the tests first: the system scheduler schedules one repeating daily notification with the agreed title and body, replaces it on rescheduling and removes it on cancel (through a fake notification center), and always calls back on the main queue; see them fail
-- [ ] 2.2 Add the `NotificationScheduling` protocol, the `UNUserNotificationCenter`-backed implementation behind a small center protocol, and the always-granting UI-testing scheduler; verify the tests pass
+- [x] 2.1 Write the tests first: the system scheduler schedules one repeating daily notification with the agreed title and body, replaces it on rescheduling and removes it on cancel (through a fake notification center), and always calls back on the main queue; see them fail
+- [x] 2.2 Add the `NotificationScheduling` protocol, the `UNUserNotificationCenter`-backed implementation behind a small center protocol, and the always-granting UI-testing scheduler; verify the tests pass
 
 ## 3. Settings view model
 

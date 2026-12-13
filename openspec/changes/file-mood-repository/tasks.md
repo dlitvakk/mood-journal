@@ -16,8 +16,8 @@
 
 - [x] 3.1 Update `AppDependenciesTests` first for the new behavior (normal launch with a temporary storage URL is empty, keeps data across two `make` calls, `-uiTesting` never creates the file, default URL is `entries.json` in Documents), see them fail, then add `storageURL` to `AppDependencies.make` and build `FileMoodRepository` for a normal launch; verify the tests pass
 - [x] 3.2 Update the launch-argument table and the layout section in `README.md`; verify the text matches the behavior
-- [ ] 3.3 Run the full suite (unit and UI tests) with coverage; verify it passes and app coverage stays above 50%
-- [ ] 3.4 Run `openspec validate file-mood-repository --strict`; verify it passes
+- [x] 3.3 Run the full suite (unit and UI tests) with coverage; verify it passes and app coverage stays above 50%
+- [x] 3.4 Run `openspec validate file-mood-repository --strict`; verify it passes
 
 ## Workflow follow-up
 

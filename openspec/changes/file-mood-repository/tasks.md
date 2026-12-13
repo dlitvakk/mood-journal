@@ -2,8 +2,8 @@
 
 ## 1. Loading and recovery
 
-- [ ] 1.1 Write the loading tests first (missing file, valid file in arbitrary order, broken JSON moved to `entries.corrupt.json`, older corrupt copy replaced, first list is never empty when the file has data, no file created for a missing file) using a temporary folder and an injected serial queue; run them with `xcodebuild test` and see them fail
-- [ ] 1.2 Add `FileMoodRepository` with `init(fileURL:queue:)`, the synchronous load on the queue, the corrupt-file rename and `os.Logger` logging; verify the loading tests pass
+- [x] 1.1 Write the loading tests first (missing file, valid file in arbitrary order, broken JSON moved to `entries.corrupt.json`, older corrupt copy replaced, first list is never empty when the file has data, no file created for a missing file) using a temporary folder and an injected serial queue; run them with `xcodebuild test` and see them fail
+- [x] 1.2 Add `FileMoodRepository` with `init(fileURL:queue:)`, the synchronous load on the queue, the corrupt-file rename and `os.Logger` logging; verify the loading tests pass
 
 ## 2. Saving
 

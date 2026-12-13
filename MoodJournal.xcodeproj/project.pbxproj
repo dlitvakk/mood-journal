@@ -1,0 +1,626 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		057C6A982D88DA50168870E2 /* AppLaunchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C24AB30EB49F828A8317E77 /* AppLaunchUITests.swift */; };
+		170F601E4DFDFADD39E16E40 /* Mood+UI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7967A441DC313D86BE5E5D4B /* Mood+UI.swift */; };
+		1ABA4BD520184218BC73C891 /* InMemoryMoodRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62421AD0547E9BE8912C8077 /* InMemoryMoodRepositoryTests.swift */; };
+		290DBBCD1817C080AF60F100 /* AppDependenciesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C400FDDF2A8FF0A532A85B4 /* AppDependenciesTests.swift */; };
+		31A12979F6EA7E7C709A5DCD /* InMemoryMoodRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EFD4BD9F77F6F868E43B7B6 /* InMemoryMoodRepository.swift */; };
+		366242B9F3317576AB06E7EE /* ModelsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72EF5DAE63BB192FFD370B7F /* ModelsTests.swift */; };
+		4242036104CDA0E9539BA7A5 /* TestHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 307A4853C30CB40633CC2F78 /* TestHelpers.swift */; };
+		4FC5984658D8DCBA9AC82F8B /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11DB9A2D1B9CE4ED6C25A187 /* SceneDelegate.swift */; };
+		61F026436B002D90446DD840 /* SampleDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 024C81E244E20E28B595240E /* SampleDataTests.swift */; };
+		6B68E0682083391CD5933A02 /* TabBarControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CCF27CDA39A39ADA336343C /* TabBarControllerTests.swift */; };
+		6EB83D98F990385E965406E2 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA5475DB6B1C3237CF17C709 /* AppDelegate.swift */; };
+		9867F60694AD43273A3C733F /* PlaceholderViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E0D628CE50C5BCD0DD72685 /* PlaceholderViewController.swift */; };
+		A18A08A8C329BAE84E988496 /* MoodTag.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED5F32D3110E969D4E606978 /* MoodTag.swift */; };
+		A90BC43A5A16F2EBC085DFA7 /* TabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66AE69221B2EB02BB91098E2 /* TabBarController.swift */; };
+		BB518F830BE247417395F3CE /* MoodRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA37291C44F2F40970E8F94 /* MoodRepository.swift */; };
+		C823D29F470A6BC057E2749A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 08BCF0651A4AC61A49B3A923 /* Assets.xcassets */; };
+		D59E9387E5CCC95C2916A49A /* MoodEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B98C99BA9C86C1EBD87C95A /* MoodEntry.swift */; };
+		D6AD4F2228972E3B31A2F62B /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30DB00DA12F1B7B8820C20E4 /* SampleData.swift */; };
+		DAE7E2FE47ED6A9561B1FD80 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5697F92164CFA938B2C5B881 /* Theme.swift */; };
+		DC279603CFD78AE5A9B02769 /* Mood.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C103BC4FA532A2A3F2212B7 /* Mood.swift */; };
+		F7CD5F36310FACAF7D039678 /* XCTestCase+MemoryLeaks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9088CE846375452DC58F3243 /* XCTestCase+MemoryLeaks.swift */; };
+		FAAD08E5E43615445653BA61 /* AppDependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 099F6EA7795F7AB3630184A8 /* AppDependencies.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B30E94FB2CDC01E5C6ABF926 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2C75F2688C2B6284AD7BE96C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B63D63A53ACDD437B95E3037;
+			remoteInfo = MoodJournal;
+		};
+		C8C7ED1CE915F4F5593CACEB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2C75F2688C2B6284AD7BE96C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B63D63A53ACDD437B95E3037;
+			remoteInfo = MoodJournal;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		024C81E244E20E28B595240E /* SampleDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleDataTests.swift; sourceTree = "<group>"; };
+		08BCF0651A4AC61A49B3A923 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		099F6EA7795F7AB3630184A8 /* AppDependencies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDependencies.swift; sourceTree = "<group>"; };
+		11DB9A2D1B9CE4ED6C25A187 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		2CCF27CDA39A39ADA336343C /* TabBarControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarControllerTests.swift; sourceTree = "<group>"; };
+		307A4853C30CB40633CC2F78 /* TestHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestHelpers.swift; sourceTree = "<group>"; };
+		30DB00DA12F1B7B8820C20E4 /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
+		3C400FDDF2A8FF0A532A85B4 /* AppDependenciesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDependenciesTests.swift; sourceTree = "<group>"; };
+		4EAE3BD80AD794096E1615BC /* MoodJournalTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MoodJournalTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4EFD4BD9F77F6F868E43B7B6 /* InMemoryMoodRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InMemoryMoodRepository.swift; sourceTree = "<group>"; };
+		5697F92164CFA938B2C5B881 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		582FD6FAF91D25304F2E0ABF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5C103BC4FA532A2A3F2212B7 /* Mood.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mood.swift; sourceTree = "<group>"; };
+		62421AD0547E9BE8912C8077 /* InMemoryMoodRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InMemoryMoodRepositoryTests.swift; sourceTree = "<group>"; };
+		66AE69221B2EB02BB91098E2 /* TabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarController.swift; sourceTree = "<group>"; };
+		6BA37291C44F2F40970E8F94 /* MoodRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodRepository.swift; sourceTree = "<group>"; };
+		72EF5DAE63BB192FFD370B7F /* ModelsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelsTests.swift; sourceTree = "<group>"; };
+		7967A441DC313D86BE5E5D4B /* Mood+UI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Mood+UI.swift"; sourceTree = "<group>"; };
+		7B98C99BA9C86C1EBD87C95A /* MoodEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodEntry.swift; sourceTree = "<group>"; };
+		8E0D628CE50C5BCD0DD72685 /* PlaceholderViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderViewController.swift; sourceTree = "<group>"; };
+		9088CE846375452DC58F3243 /* XCTestCase+MemoryLeaks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "XCTestCase+MemoryLeaks.swift"; sourceTree = "<group>"; };
+		9C24AB30EB49F828A8317E77 /* AppLaunchUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLaunchUITests.swift; sourceTree = "<group>"; };
+		AA5475DB6B1C3237CF17C709 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		DC70BE57014EBC256E227082 /* MoodJournal.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MoodJournal.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ED5F32D3110E969D4E606978 /* MoodTag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodTag.swift; sourceTree = "<group>"; };
+		ED73E103AF9788083BD22F8A /* MoodJournalUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MoodJournalUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1000A6329F9D58984455FB21 /* Common */ = {
+			isa = PBXGroup;
+			children = (
+				C725734A23EE4DA408546790 /* UI */,
+			);
+			path = Common;
+			sourceTree = "<group>";
+		};
+		22C07A041B08B4569AC5BD61 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				08BCF0651A4AC61A49B3A923 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		43F267D5E7D84AD43C493C45 = {
+			isa = PBXGroup;
+			children = (
+				B2422D4D4955A0C4B525EFFD /* MoodJournal */,
+				ECB45DCD5833C0E76E467595 /* MoodJournalTests */,
+				D3A598C97DBBE80C8E53CDE6 /* MoodJournalUITests */,
+				ADE5D0B42140B6E395D52AE8 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4BAD0D5C5D9DBEA91EF41CB2 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				4EFD4BD9F77F6F868E43B7B6 /* InMemoryMoodRepository.swift */,
+				6BA37291C44F2F40970E8F94 /* MoodRepository.swift */,
+				30DB00DA12F1B7B8820C20E4 /* SampleData.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		9EA443C29E22BD37CA470DD0 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				AA5475DB6B1C3237CF17C709 /* AppDelegate.swift */,
+				099F6EA7795F7AB3630184A8 /* AppDependencies.swift */,
+				582FD6FAF91D25304F2E0ABF /* Info.plist */,
+				11DB9A2D1B9CE4ED6C25A187 /* SceneDelegate.swift */,
+				66AE69221B2EB02BB91098E2 /* TabBarController.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		ADE5D0B42140B6E395D52AE8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DC70BE57014EBC256E227082 /* MoodJournal.app */,
+				4EAE3BD80AD794096E1615BC /* MoodJournalTests.xctest */,
+				ED73E103AF9788083BD22F8A /* MoodJournalUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B2422D4D4955A0C4B525EFFD /* MoodJournal */ = {
+			isa = PBXGroup;
+			children = (
+				9EA443C29E22BD37CA470DD0 /* App */,
+				1000A6329F9D58984455FB21 /* Common */,
+				4BAD0D5C5D9DBEA91EF41CB2 /* Data */,
+				B798E7B8A6B00CC7EAAAABEF /* Features */,
+				B8B6681187F6A395BA932845 /* Models */,
+				22C07A041B08B4569AC5BD61 /* Resources */,
+			);
+			path = MoodJournal;
+			sourceTree = "<group>";
+		};
+		B798E7B8A6B00CC7EAAAABEF /* Features */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		B8B6681187F6A395BA932845 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				5C103BC4FA532A2A3F2212B7 /* Mood.swift */,
+				7B98C99BA9C86C1EBD87C95A /* MoodEntry.swift */,
+				ED5F32D3110E969D4E606978 /* MoodTag.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		C725734A23EE4DA408546790 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				7967A441DC313D86BE5E5D4B /* Mood+UI.swift */,
+				8E0D628CE50C5BCD0DD72685 /* PlaceholderViewController.swift */,
+				5697F92164CFA938B2C5B881 /* Theme.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		D3A598C97DBBE80C8E53CDE6 /* MoodJournalUITests */ = {
+			isa = PBXGroup;
+			children = (
+				9C24AB30EB49F828A8317E77 /* AppLaunchUITests.swift */,
+			);
+			path = MoodJournalUITests;
+			sourceTree = "<group>";
+		};
+		ECB45DCD5833C0E76E467595 /* MoodJournalTests */ = {
+			isa = PBXGroup;
+			children = (
+				3C400FDDF2A8FF0A532A85B4 /* AppDependenciesTests.swift */,
+				62421AD0547E9BE8912C8077 /* InMemoryMoodRepositoryTests.swift */,
+				72EF5DAE63BB192FFD370B7F /* ModelsTests.swift */,
+				024C81E244E20E28B595240E /* SampleDataTests.swift */,
+				2CCF27CDA39A39ADA336343C /* TabBarControllerTests.swift */,
+				307A4853C30CB40633CC2F78 /* TestHelpers.swift */,
+				9088CE846375452DC58F3243 /* XCTestCase+MemoryLeaks.swift */,
+			);
+			path = MoodJournalTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7B154676EFF50FA5401EDC20 /* MoodJournalUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7CC77A049C5445020286C6E1 /* Build configuration list for PBXNativeTarget "MoodJournalUITests" */;
+			buildPhases = (
+				82B843FC29820403C397EF32 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1CE395000E1CBE1ADD973204 /* PBXTargetDependency */,
+			);
+			name = MoodJournalUITests;
+			packageProductDependencies = (
+			);
+			productName = MoodJournalUITests;
+			productReference = ED73E103AF9788083BD22F8A /* MoodJournalUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		B63D63A53ACDD437B95E3037 /* MoodJournal */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BA20C71CA050EC26B73C2242 /* Build configuration list for PBXNativeTarget "MoodJournal" */;
+			buildPhases = (
+				C0D71BD48BB19DA0B69F501A /* Sources */,
+				A7249312516B86DF4A4C84FF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MoodJournal;
+			packageProductDependencies = (
+			);
+			productName = MoodJournal;
+			productReference = DC70BE57014EBC256E227082 /* MoodJournal.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C626F82D87E0227F0B3B3F37 /* MoodJournalTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 441213FDFFFE1363269C849F /* Build configuration list for PBXNativeTarget "MoodJournalTests" */;
+			buildPhases = (
+				AA658643A428487EACA244AB /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A5E41C52F14C17B929551D4F /* PBXTargetDependency */,
+			);
+			name = MoodJournalTests;
+			packageProductDependencies = (
+			);
+			productName = MoodJournalTests;
+			productReference = 4EAE3BD80AD794096E1615BC /* MoodJournalTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2C75F2688C2B6284AD7BE96C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					7B154676EFF50FA5401EDC20 = {
+						TestTargetID = B63D63A53ACDD437B95E3037;
+					};
+				};
+			};
+			buildConfigurationList = 42590FFCA4AD2DFA9F8CA9E6 /* Build configuration list for PBXProject "MoodJournal" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 43F267D5E7D84AD43C493C45;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = ADE5D0B42140B6E395D52AE8 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B63D63A53ACDD437B95E3037 /* MoodJournal */,
+				C626F82D87E0227F0B3B3F37 /* MoodJournalTests */,
+				7B154676EFF50FA5401EDC20 /* MoodJournalUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A7249312516B86DF4A4C84FF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C823D29F470A6BC057E2749A /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		82B843FC29820403C397EF32 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				057C6A982D88DA50168870E2 /* AppLaunchUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA658643A428487EACA244AB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				290DBBCD1817C080AF60F100 /* AppDependenciesTests.swift in Sources */,
+				1ABA4BD520184218BC73C891 /* InMemoryMoodRepositoryTests.swift in Sources */,
+				366242B9F3317576AB06E7EE /* ModelsTests.swift in Sources */,
+				61F026436B002D90446DD840 /* SampleDataTests.swift in Sources */,
+				6B68E0682083391CD5933A02 /* TabBarControllerTests.swift in Sources */,
+				4242036104CDA0E9539BA7A5 /* TestHelpers.swift in Sources */,
+				F7CD5F36310FACAF7D039678 /* XCTestCase+MemoryLeaks.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0D71BD48BB19DA0B69F501A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6EB83D98F990385E965406E2 /* AppDelegate.swift in Sources */,
+				FAAD08E5E43615445653BA61 /* AppDependencies.swift in Sources */,
+				31A12979F6EA7E7C709A5DCD /* InMemoryMoodRepository.swift in Sources */,
+				170F601E4DFDFADD39E16E40 /* Mood+UI.swift in Sources */,
+				DC279603CFD78AE5A9B02769 /* Mood.swift in Sources */,
+				D59E9387E5CCC95C2916A49A /* MoodEntry.swift in Sources */,
+				BB518F830BE247417395F3CE /* MoodRepository.swift in Sources */,
+				A18A08A8C329BAE84E988496 /* MoodTag.swift in Sources */,
+				9867F60694AD43273A3C733F /* PlaceholderViewController.swift in Sources */,
+				D6AD4F2228972E3B31A2F62B /* SampleData.swift in Sources */,
+				4FC5984658D8DCBA9AC82F8B /* SceneDelegate.swift in Sources */,
+				A90BC43A5A16F2EBC085DFA7 /* TabBarController.swift in Sources */,
+				DAE7E2FE47ED6A9561B1FD80 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1CE395000E1CBE1ADD973204 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B63D63A53ACDD437B95E3037 /* MoodJournal */;
+			targetProxy = C8C7ED1CE915F4F5593CACEB /* PBXContainerItemProxy */;
+		};
+		A5E41C52F14C17B929551D4F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B63D63A53ACDD437B95E3037 /* MoodJournal */;
+			targetProxy = B30E94FB2CDC01E5C6ABF926 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		29CC9571F4C70A5800D69343 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.moodjournal.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MoodJournal.app/MoodJournal";
+			};
+			name = Release;
+		};
+		34AB55F3996C997FC018CD7F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		84DBB91A8CEA1A3F6E77DACC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = MoodJournal/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.moodjournal.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8E454365402E3665AC569356 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.moodjournal.app.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = MoodJournal;
+			};
+			name = Debug;
+		};
+		B7BED502475B7FA253941BDC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.moodjournal.app.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = MoodJournal;
+			};
+			name = Release;
+		};
+		CDBDDADEBD990BAD5E946898 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		DCD8AD92FBFEC30A673E65CC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = MoodJournal/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.moodjournal.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E8B67C3760FCFB9E6A418F76 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.moodjournal.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MoodJournal.app/MoodJournal";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		42590FFCA4AD2DFA9F8CA9E6 /* Build configuration list for PBXProject "MoodJournal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CDBDDADEBD990BAD5E946898 /* Debug */,
+				34AB55F3996C997FC018CD7F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		441213FDFFFE1363269C849F /* Build configuration list for PBXNativeTarget "MoodJournalTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E8B67C3760FCFB9E6A418F76 /* Debug */,
+				29CC9571F4C70A5800D69343 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7CC77A049C5445020286C6E1 /* Build configuration list for PBXNativeTarget "MoodJournalUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8E454365402E3665AC569356 /* Debug */,
+				B7BED502475B7FA253941BDC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BA20C71CA050EC26B73C2242 /* Build configuration list for PBXNativeTarget "MoodJournal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				84DBB91A8CEA1A3F6E77DACC /* Debug */,
+				DCD8AD92FBFEC30A673E65CC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 2C75F2688C2B6284AD7BE96C /* Project object */;
+}

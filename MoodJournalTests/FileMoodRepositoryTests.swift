@@ -202,4 +202,44 @@ final class FileMoodRepositoryTests: XCTestCase {
         XCTAssertTrue(exists(nested))
         XCTAssertEqual(latest(makeSUT(fileURL: nested)), [entry])
     }
+
+    func testFailedWriteStillPublishesTheChange() throws {
+        let blocker = folder.appendingPathComponent("blocked")
+        try Data().write(to: blocker)
+        let unwritable = blocker.appendingPathComponent("entries.json")
+        let sut = makeSUT(fileURL: unwritable)
+        let entry = TestSupport.entry()
+        sut.add(entry)
+        queue.sync {}
+        XCTAssertEqual(latest(sut), [entry])
+        XCTAssertFalse(exists(unwritable))
+    }
+
+    func testNextChangeAfterAFailedWriteSavesTheCompleteList() throws {
+        let blocker = folder.appendingPathComponent("blocked")
+        try Data().write(to: blocker)
+        let target = blocker.appendingPathComponent("entries.json")
+        let sut = makeSUT(fileURL: target)
+        let failed = TestSupport.entry(daysAgo: 1, note: "Write failed")
+        let later = TestSupport.entry(daysAgo: 0, note: "Write succeeds")
+        sut.add(failed)
+        queue.sync {}
+        try FileManager.default.removeItem(at: blocker)
+        sut.add(later)
+        queue.sync {}
+        XCTAssertEqual(latest(makeSUT(fileURL: target)), [later, failed])
+    }
+
+    func testReleasedRepositoryIsDeallocatedAndItsQueuedWriteStillRuns() {
+        let entry = TestSupport.entry(note: "Saved after release")
+        var sut: FileMoodRepository? = FileMoodRepository(fileURL: fileURL, queue: queue)
+        weak var weakSUT = sut
+        queue.sync {
+            sut?.add(entry)
+            sut = nil
+        }
+        XCTAssertNil(weakSUT)
+        queue.sync {}
+        XCTAssertEqual(latest(makeSUT()), [entry])
+    }
 }

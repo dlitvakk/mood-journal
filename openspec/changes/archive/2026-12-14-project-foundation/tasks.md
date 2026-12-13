@@ -17,8 +17,8 @@
 
 - [x] 3.1 Add `trackForMemoryLeaks` and deterministic `TestSupport`, and use them in the tab bar and repository tests; verify the suite passes
 - [x] 3.2 Add the GitHub Actions workflow with the coverage report and 50% gate; verify the same `xcodebuild` command passes locally (35 unit and 2 UI tests, 98% app coverage)
-- [ ] 3.3 Verify the workflow runs green on GitHub after the repository exists and the branch is pushed (requires the student to create the remote and push)
-- [ ] 3.4 Protect `main` on GitHub (pull request with 1 approval, required status check) (requires the student)
+- [x] 3.3 Verify the workflow runs green on GitHub after the repository exists and the branch is pushed (pull request #1: the `test` check passed in 6 minutes)
+- [ ] 3.4 Protect `main` on GitHub (pull request with 1 approval, required status check). Deferred by the student's decision; revisit when teammates have joined the repository
 
 ## 4. Integration
 
@@ -27,4 +27,4 @@
 ## Workflow follow-up
 
 - Run `openspec validate project-foundation --strict`.
-- Archive the change after 3.3 and 3.4 are done.
+- Archive the change once 3.3 is done; 3.4 stays open as a deferred item.

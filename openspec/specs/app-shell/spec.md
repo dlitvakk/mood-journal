@@ -1,0 +1,64 @@
+# app-shell Specification
+
+## Purpose
+Defines how the app starts, where its dependencies are created, and the four-tab structure that each feature owner plugs into.
+
+## Requirements
+
+### Requirement: Dependencies are composed from launch arguments
+`AppDependencies.make` SHALL create the repository, calendar and clock in one place. The launch argument `-uiTesting` SHALL give an empty in-memory repository, `-uiTesting -seedSampleData` SHALL fill it from `SampleData`, and `-seedSampleData` alone SHALL have no effect. A normal launch currently also uses an empty in-memory repository until file persistence is added.
+
+#### Scenario: Normal launch
+- **WHEN** no launch arguments are given
+- **THEN** the repository is empty
+
+#### Scenario: Seeded UI testing
+- **WHEN** the arguments are `-uiTesting -seedSampleData`
+- **THEN** the repository holds the sample entries
+
+#### Scenario: Seed flag alone
+- **WHEN** only `-seedSampleData` is given
+- **THEN** the repository is empty
+
+#### Scenario: Injected clock and calendar
+- **WHEN** a clock and calendar are passed to `make`
+- **THEN** the resulting dependencies return them unchanged
+
+### Requirement: App has four tabs in a fixed order
+The root screen SHALL be a tab bar with the tabs Today, History, Insights and Settings, in that order, titled "Today", "History", "Insights" and "Settings", each in a navigation controller with large titles and an SF Symbol icon.
+
+#### Scenario: Tab titles
+- **WHEN** the tab bar is created
+- **THEN** its tab titles are Today, History, Insights, Settings in order
+
+#### Scenario: Navigation
+- **WHEN** each tab is inspected
+- **THEN** it is a navigation controller whose bar prefers large titles and whose tab has an icon
+
+### Requirement: Tabs expose accessibility identifiers
+The tab items SHALL have the identifiers `tab.today`, `tab.history`, `tab.insights` and `tab.settings`.
+
+#### Scenario: Identifiers
+- **WHEN** the tab items are inspected
+- **THEN** their identifiers are tab.today, tab.history, tab.insights, tab.settings in order
+
+### Requirement: Unfinished tabs show a placeholder
+A tab whose feature is not implemented SHALL show a placeholder screen with the tab title, an icon and a short message, supporting Dynamic Type.
+
+#### Scenario: Placeholder
+- **WHEN** a placeholder screen loads its view
+- **THEN** it shows content and is released without leaking
+
+### Requirement: Shared design tokens
+The app SHALL provide shared spacing on a 4-point grid, corner radii, an accent color, background colors and a rounded Dynamic Type font helper for all screens to use.
+
+#### Scenario: Font scaling
+- **WHEN** a screen needs text
+- **THEN** it can obtain a rounded font that scales with the user's text size
+
+### Requirement: Project builds without storyboards
+The app SHALL be built programmatically with a scene delegate that installs the tab bar, target iOS 17, and have no storyboard.
+
+#### Scenario: Launch
+- **WHEN** the app is launched on an iPhone simulator
+- **THEN** four tabs are visible and each can be selected, showing its screen title

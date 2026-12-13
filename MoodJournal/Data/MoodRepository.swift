@@ -10,4 +10,14 @@ protocol MoodRepository: AnyObject {
     func update(_ entry: MoodEntry)
     /// An unknown id is ignored.
     func delete(id: UUID)
+    /// Publishes one empty list. Does nothing when there are no entries.
+    func deleteAll()
+}
+
+extension MoodRepository {
+    func deleteAll() {
+        var current: [MoodEntry] = []
+        entriesPublisher.sink { current = $0 }.cancel()
+        current.forEach { delete(id: $0.id) }
+    }
 }

@@ -2,8 +2,8 @@
 
 ## 1. Contract and in-memory implementation
 
-- [ ] 1.1 Write the tests first: in-memory delete all publishes exactly one empty list, publishes nothing when empty, allows adding afterwards, and the default implementation works for a minimal conformer that does not override it; see them fail
-- [ ] 1.2 Add `deleteAll()` to `MoodRepository`, the default in a protocol extension and the in-memory override; verify the tests pass
+- [x] 1.1 Write the tests first: in-memory delete all publishes exactly one empty list, publishes nothing when empty, allows adding afterwards, and the default implementation works for a minimal conformer that does not override it; see them fail
+- [x] 1.2 Add `deleteAll()` to `MoodRepository`, the default in a protocol extension and the in-memory override; verify the tests pass
 
 ## 2. File implementation
 

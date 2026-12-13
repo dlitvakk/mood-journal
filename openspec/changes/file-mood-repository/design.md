@@ -24,7 +24,7 @@
 - **Failure handling.** Missing file: empty list, no log. Undecodable file: remove an older `entries.corrupt.json`, move the file there, log, empty list. Unreadable for another reason (permissions, I/O): log and start empty without moving the file, because its content may still be good. Write failure: log only.
 - **Encoding.** `JSONEncoder` with ISO 8601 dates and sorted keys; `JSONDecoder` with ISO 8601 dates. The parent folder is created on the first write if it is missing, so tests can use a fresh temporary folder.
 - **Logging.** `os.Logger` with the bundle identifier as subsystem and `storage` as category. Messages carry no entry content, because notes are private.
-- **Composition.** `AppDependencies.make` gets a `storageURL` parameter whose default is `Documents/entries.json`. Tests pass a temporary URL. The `-uiTesting` branch stays in-memory and never reads the parameter.
+- **Composition.** `AppDependencies.make` gets a `storageURL` parameter whose default is `Documents/entries.json` and a `queue` parameter whose default is the production queue. Tests pass a temporary URL and their own queue, so two launches in one test share an ordering barrier. The `-uiTesting` branch stays in-memory and reads neither parameter.
 
 ## Risks / Trade-offs
 

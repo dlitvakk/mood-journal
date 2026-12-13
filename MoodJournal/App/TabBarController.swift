@@ -1,0 +1,46 @@
+import UIKit
+
+final class TabBarController: UITabBarController {
+    private let dependencies: AppDependencies
+
+    init(dependencies: AppDependencies) {
+        self.dependencies = dependencies
+        super.init(nibName: nil, bundle: nil)
+        viewControllers = [makeToday(), makeHistory(), makeInsights(), makeSettings()]
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
+
+    private func makeToday() -> UIViewController {
+        wrap(PlaceholderViewController(title: "Today", symbolName: "face.smiling",
+                                       message: "The mascot and mood check-in will live here."),
+             symbol: "face.smiling", id: "tab.today")
+    }
+
+    private func makeHistory() -> UIViewController {
+        wrap(PlaceholderViewController(title: "History", symbolName: "clock.arrow.circlepath",
+                                       message: "Your past entries will live here."),
+             symbol: "clock.arrow.circlepath", id: "tab.history")
+    }
+
+    private func makeInsights() -> UIViewController {
+        wrap(PlaceholderViewController(title: "Insights", symbolName: "chart.bar.xaxis",
+                                       message: "Mood patterns will live here."),
+             symbol: "chart.bar.xaxis", id: "tab.insights")
+    }
+
+    private func makeSettings() -> UIViewController {
+        wrap(PlaceholderViewController(title: "Settings", symbolName: "gearshape",
+                                       message: "Reminders and preferences will live here."),
+             symbol: "gearshape", id: "tab.settings")
+    }
+
+    private func wrap(_ root: UIViewController, symbol: String, id: String) -> UINavigationController {
+        let navigation = UINavigationController(rootViewController: root)
+        navigation.navigationBar.prefersLargeTitles = true
+        navigation.tabBarItem = UITabBarItem(title: root.title, image: UIImage(systemName: symbol), selectedImage: nil)
+        navigation.tabBarItem.accessibilityIdentifier = id
+        return navigation
+    }
+}

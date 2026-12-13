@@ -1,0 +1,43 @@
+import XCTest
+@testable import MoodJournal
+
+final class TabBarControllerTests: XCTestCase {
+    private func makeSUT() -> TabBarController {
+        let sut = TabBarController(dependencies: AppDependencies(repository: InMemoryMoodRepository()))
+        trackForMemoryLeaks(sut)
+        sut.loadViewIfNeeded()
+        return sut
+    }
+
+    func testHasFourTabsInTheAgreedOrder() {
+        let sut = makeSUT()
+        XCTAssertEqual(sut.viewControllers?.map(\.tabBarItem.title),
+                       ["Today", "History", "Insights", "Settings"])
+    }
+
+    func testTabsHaveAccessibilityIdentifiersForUITests() {
+        let sut = makeSUT()
+        XCTAssertEqual(sut.viewControllers?.map(\.tabBarItem.accessibilityIdentifier),
+                       ["tab.today", "tab.history", "tab.insights", "tab.settings"])
+    }
+
+    func testEveryTabIsANavigationControllerWithLargeTitles() {
+        let sut = makeSUT()
+        let navigations = sut.viewControllers?.compactMap { $0 as? UINavigationController } ?? []
+        XCTAssertEqual(navigations.count, 4)
+        XCTAssertTrue(navigations.allSatisfy { $0.navigationBar.prefersLargeTitles })
+    }
+
+    func testEveryTabHasAnIcon() {
+        let sut = makeSUT()
+        XCTAssertTrue(sut.viewControllers?.allSatisfy { $0.tabBarItem.image != nil } ?? false)
+    }
+
+    func testPlaceholderLoadsItsViewWithoutLeaking() {
+        let placeholder = PlaceholderViewController(title: "T", symbolName: "gearshape", message: "M")
+        trackForMemoryLeaks(placeholder)
+        placeholder.loadViewIfNeeded()
+        XCTAssertEqual(placeholder.title, "T")
+        XCTAssertFalse(placeholder.view.subviews.isEmpty)
+    }
+}

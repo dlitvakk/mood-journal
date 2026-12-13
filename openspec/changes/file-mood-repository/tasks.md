@@ -7,8 +7,8 @@
 
 ## 2. Saving
 
-- [ ] 2.1 Write the saving tests first (add, update and delete persist across a new instance, unknown ids publish nothing and do not rewrite the file, add-then-update keeps the latest version, parent folder is created, first entry creates the file); run them and see them fail
-- [ ] 2.2 Implement `add`, `update` and `delete` with immediate publishing and background atomic writes of a snapshot; verify the saving tests pass
+- [x] 2.1 Write the saving tests first (add, update and delete persist across a new instance, unknown ids publish nothing and do not rewrite the file, add-then-update keeps the latest version, parent folder is created, first entry creates the file); run them and see them fail
+- [x] 2.2 Implement `add`, `update` and `delete` with immediate publishing and background atomic writes of a snapshot; verify the saving tests pass
 - [ ] 2.3 Write and pass the failure tests: a write to an unwritable location leaves the published list correct, and the next change after the location becomes writable writes the complete list
 - [ ] 2.4 Write and pass the lifetime test: a repository released with a write queued is deallocated (`trackForMemoryLeaks`) and the file still holds the entry after `queue.sync {}`
 

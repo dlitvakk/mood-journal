@@ -22,10 +22,15 @@ final class FileMoodRepositoryTests: XCTestCase {
     private var fileURL: URL { folder.appendingPathComponent("entries.json") }
     private var corruptURL: URL { folder.appendingPathComponent("entries.corrupt.json") }
 
-    private func makeSUT() -> FileMoodRepository {
-        let sut = FileMoodRepository(fileURL: fileURL, queue: queue)
+    private func makeSUT(fileURL: URL? = nil) -> FileMoodRepository {
+        let sut = FileMoodRepository(fileURL: fileURL ?? self.fileURL, queue: queue)
         trackForMemoryLeaks(sut)
         return sut
+    }
+
+    private func reloaded() -> [MoodEntry] {
+        queue.sync {}
+        return latest(makeSUT())
     }
 
     private func latest(_ sut: FileMoodRepository) -> [MoodEntry] {
@@ -112,5 +117,89 @@ final class FileMoodRepositoryTests: XCTestCase {
         XCTAssertEqual(latest(sut), [])
         XCTAssertTrue(exists(fileURL))
         XCTAssertFalse(exists(corruptURL))
+    }
+
+    func testAddedEntryIsPublishedBeforeTheWriteRuns() {
+        let sut = makeSUT()
+        let entry = TestSupport.entry()
+        queue.sync {
+            sut.add(entry)
+            XCTAssertEqual(latest(sut), [entry])
+        }
+    }
+
+    func testEveryChangeIsPublishedNewestFirst() {
+        let sut = makeSUT()
+        var received: [[MoodEntry]] = []
+        let cancellable = sut.entriesPublisher.sink { received.append($0) }
+        let newer = TestSupport.entry(daysAgo: 0)
+        let older = TestSupport.entry(daysAgo: 2)
+        sut.add(newer)
+        sut.add(older)
+        cancellable.cancel()
+        XCTAssertEqual(received, [[], [newer], [newer, older]])
+    }
+
+    func testAddedEntryPersistsAcrossANewInstance() {
+        let sut = makeSUT()
+        let entry = TestSupport.entry(mood: .great, tags: [.sport, .friends], note: "Run and dinner")
+        sut.add(entry)
+        XCTAssertEqual(reloaded(), [entry])
+    }
+
+    func testFirstEntryCreatesTheFile() {
+        let sut = makeSUT()
+        XCTAssertFalse(exists(fileURL))
+        sut.add(TestSupport.entry())
+        queue.sync {}
+        XCTAssertTrue(exists(fileURL))
+    }
+
+    func testUpdateAndDeletePersistAcrossANewInstance() {
+        let kept = TestSupport.entry(daysAgo: 0, mood: .good)
+        let removed = TestSupport.entry(daysAgo: 1, mood: .bad)
+        let sut = makeSUT()
+        sut.add(kept)
+        sut.add(removed)
+        var changed = kept
+        changed.mood = .awful
+        changed.note = "Changed"
+        sut.update(changed)
+        sut.delete(id: removed.id)
+        XCTAssertEqual(reloaded(), [changed])
+    }
+
+    func testAddThenImmediateUpdateKeepsTheLatestVersion() {
+        let sut = makeSUT()
+        let entry = TestSupport.entry(mood: .okay, note: "First")
+        sut.add(entry)
+        var changed = entry
+        changed.note = "Second"
+        sut.update(changed)
+        XCTAssertEqual(reloaded(), [changed])
+    }
+
+    func testUnknownIdsPublishNothingAndDoNotRewriteTheFile() throws {
+        try writeEntries([TestSupport.entry()])
+        let sut = makeSUT()
+        try FileManager.default.removeItem(at: fileURL)
+        var received: [[MoodEntry]] = []
+        let cancellable = sut.entriesPublisher.sink { received.append($0) }
+        sut.update(TestSupport.entry())
+        sut.delete(id: UUID())
+        queue.sync {}
+        cancellable.cancel()
+        XCTAssertEqual(received.count, 1)
+        XCTAssertFalse(exists(fileURL))
+    }
+
+    func testMissingParentFolderIsCreatedOnFirstWrite() {
+        let nested = folder.appendingPathComponent("a/b/entries.json")
+        let sut = makeSUT(fileURL: nested)
+        let entry = TestSupport.entry()
+        sut.add(entry)
+        queue.sync {}
+        XCTAssertTrue(exists(nested))
+        XCTAssertEqual(latest(makeSUT(fileURL: nested)), [entry])
     }
 }

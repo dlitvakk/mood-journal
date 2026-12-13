@@ -50,7 +50,8 @@ jobs:
           import json
           data = json.load(open("coverage.json"))
           print("### Test coverage\n\n| Target | Line coverage |\n|---|---|")
-          for t in data.get("targets", []):
+          targets = data if isinstance(data, list) else data.get("targets", [])
+          for t in targets:
               if t["name"].endswith(".app"):
                   print(f"| {t['name']} | {t['lineCoverage'] * 100:.1f}% |")
           PY
@@ -61,7 +62,8 @@ jobs:
           import json, os, sys
           data = json.load(open("coverage.json"))
           minimum = float(os.environ["MIN_COVERAGE"])
-          app = next(t for t in data["targets"] if t["name"].endswith(".app"))
+          targets = data if isinstance(data, list) else data["targets"]
+          app = next(t for t in targets if t["name"].endswith(".app"))
           pct = app["lineCoverage"] * 100
           print(f"App line coverage: {pct:.1f}% (minimum {minimum:.0f}%)")
           sys.exit(0 if pct >= minimum else 1)

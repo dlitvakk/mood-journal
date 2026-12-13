@@ -37,7 +37,7 @@ Defines how the app starts, where its dependencies are created, and the four-tab
 - **THEN** the resulting dependencies return them unchanged
 
 ### Requirement: App has four tabs in a fixed order
-The root screen SHALL be a tab bar with the tabs Today, History, Insights and Settings, in that order, titled "Today", "History", "Insights" and "Settings", each in a navigation controller with large titles and an SF Symbol icon.
+The root screen SHALL be a tab bar with the tabs Today, History, Insights and Settings, in that order, titled "Today", "History", "Insights" and "Settings", each in a navigation controller with large titles and a custom vector icon from the asset catalog.
 
 #### Scenario: Tab titles
 - **WHEN** the tab bar is created
@@ -46,6 +46,18 @@ The root screen SHALL be a tab bar with the tabs Today, History, Insights and Se
 #### Scenario: Navigation
 - **WHEN** each tab is inspected
 - **THEN** it is a navigation controller whose bar prefers large titles and whose tab has an icon
+
+#### Scenario: Custom icons
+- **WHEN** the tab items are inspected
+- **THEN** each tab shows its own custom icon (calendar, clock, bars, sliders in the order of the tabs), rendered as a template so the system tints it
+
+#### Scenario: Selected and unselected color
+- **WHEN** a tab is selected
+- **THEN** its icon is drawn in the app accent color, and the other tabs' icons in the standard gray, in both light and dark appearance
+
+#### Scenario: Existing tab wiring keeps working
+- **WHEN** a feature owner builds a tab with the existing `wrap` call that passes a symbol name and an identifier
+- **THEN** the tab still shows the custom icon for that identifier and no call site needs to change
 
 ### Requirement: Tabs expose accessibility identifiers
 The tab items SHALL have the identifiers `tab.today`, `tab.history`, `tab.insights` and `tab.settings`.
@@ -62,11 +74,23 @@ A tab whose feature is not implemented SHALL show a placeholder screen with the 
 - **THEN** it shows content and is released without leaking
 
 ### Requirement: Shared design tokens
-The app SHALL provide shared spacing on a 4-point grid, corner radii, an accent color, background colors and a rounded Dynamic Type font helper for all screens to use.
+The app SHALL provide shared spacing on a 4-point grid, corner radii, a lilac accent color, an on-accent color for content drawn on accent-filled surfaces, background colors and a rounded Dynamic Type font helper for all screens to use. In both light and dark appearance the accent SHALL have a contrast ratio of at least 4.5:1 against the standard and the card backgrounds, and the on-accent color SHALL have at least 4.5:1 against the accent.
 
 #### Scenario: Font scaling
 - **WHEN** a screen needs text
 - **THEN** it can obtain a rounded font that scales with the user's text size
+
+#### Scenario: Accent is lilac
+- **WHEN** the accent color is resolved in light and in dark appearance
+- **THEN** it is `#6A5AE0` in light and `#9A8DFF` in dark
+
+#### Scenario: Accent is readable on backgrounds
+- **WHEN** the accent is compared with the background and the card color in light and in dark appearance
+- **THEN** every contrast ratio is at least 4.5:1
+
+#### Scenario: Label on an accent-filled surface
+- **WHEN** the on-accent color is compared with the accent in light and in dark appearance
+- **THEN** every contrast ratio is at least 4.5:1, and the color is white in light and a near-black ink in dark appearance
 
 ### Requirement: Project builds without storyboards
 The app SHALL be built programmatically with a scene delegate that installs the tab bar, target iOS 17, and have no storyboard.

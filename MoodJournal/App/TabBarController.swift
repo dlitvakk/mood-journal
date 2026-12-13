@@ -1,6 +1,13 @@
 import UIKit
 
 final class TabBarController: UITabBarController {
+    private static let iconNames = [
+        "tab.today": "TabToday",
+        "tab.history": "TabHistory",
+        "tab.insights": "TabInsights",
+        "tab.settings": "TabSettings"
+    ]
+
     private let dependencies: AppDependencies
 
     init(dependencies: AppDependencies) {
@@ -39,7 +46,8 @@ final class TabBarController: UITabBarController {
     private func wrap(_ root: UIViewController, symbol: String, id: String) -> UINavigationController {
         let navigation = UINavigationController(rootViewController: root)
         navigation.navigationBar.prefersLargeTitles = true
-        navigation.tabBarItem = UITabBarItem(title: root.title, image: UIImage(systemName: symbol), selectedImage: nil)
+        let icon = Self.iconNames[id].flatMap { UIImage(named: $0) } ?? UIImage(systemName: symbol)
+        navigation.tabBarItem = UITabBarItem(title: root.title, image: icon, selectedImage: nil)
         navigation.tabBarItem.accessibilityIdentifier = id
         return navigation
     }

@@ -83,3 +83,10 @@ Tapping "Delete all entries" SHALL show a destructive confirmation alert titled 
 #### Scenario: Cancel
 - **WHEN** the user taps "Delete all entries" and then cancels
 - **THEN** no entry is deleted
+
+### Requirement: Settings follows the app palette
+The Settings screen SHALL use the shared palette: the app background behind the list, the card color for rows, the primary text color for row titles, the secondary text color for the footer, the accent for the switch and the destructive color for "Delete all entries".
+
+#### Scenario: Palette in use
+- **WHEN** the screen loads
+- **THEN** the table background is the app background, rows use the card color, row titles use the primary text color and the delete title uses the destructive color

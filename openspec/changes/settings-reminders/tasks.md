@@ -27,6 +27,13 @@
 - [x] 5.3 Run the full suite with coverage and look at the screen on the simulator in light and dark mode and at the largest Dynamic Type size; verify it passes, coverage stays above 50% and the layout holds
 - [x] 5.4 Run `openspec validate settings-reminders --strict`; verify it passes
 
+## 6. Match the Figma style
+
+- [ ] 6.1 Write the tests first: the palette resolves to the agreed light and dark values, every text, accent and destructive color has at least 4.5:1 against the background and the card color in both appearances, the navigation bar title color is the primary text color, the placeholder uses the secondary text color, and the Settings rows, footer, switch and delete title use the palette tokens; see them fail
+- [ ] 6.2 Add `Theme.textPrimary`, `Theme.textSecondary` and `Theme.destructive`, change `Theme.background` and `Theme.card`, set the navigation title color and use the tokens in the Settings screen and the placeholder; verify the tests pass
+- [ ] 6.3 Run the full suite, then look at Settings and a placeholder tab in light and dark mode on the simulator and compare them with the Figma Today mockups; verify the colors and contrast match and nothing is unreadable
+- [ ] 6.4 Run `openspec validate settings-reminders --strict`; verify it passes
+
 ## Workflow follow-up
 
 - Open the pull request and wait for the `test` check to pass.

@@ -1,0 +1,94 @@
+# Contributions
+
+This report describes who did what in the Mood Journal team project. Each student fills in their own section with what they did and links to their pull requests. The task names and hour estimates come from [PLAN.md](PLAN.md).
+
+Repository: https://github.com/dlitvakk/mood-journal
+
+| Student | Area | Section |
+|---|---|---|
+| A - Dana Litvak | Foundation, data, Settings and reminders | [Student A](#student-a-foundation-data-settings) |
+| B - ? | Today screen and the mascot | [Student B](#student-b-today-screen-and-the-mascot) |
+| C - ? | History and editing | [Student C](#student-c-history-and-editing) |
+| D - ? | Insights and the presentation | [Student D](#student-d-insights-and-the-presentation) |
+
+## Student A: foundation, data, Settings
+
+Name: Dana Litvak (GitHub: dlitvakk)
+
+Student A owns the project foundation that the other three students build on: the models, the repository contract, the app shell, the test utilities and CI, and the Settings screen. Every change was planned with OpenSpec first (proposal, specs, design, tasks) and built test first, one reviewed commit at a time, on a feature branch with its own pull request.
+
+### Planned tasks
+
+| Task | What | Status | Pull request |
+|---|---|---|---|
+| A1 | Project skeleton: XcodeGen project, no storyboard, four-tab shell with placeholders, shared contracts, theme | Done | [#1](https://github.com/dlitvakk/mood-journal/pull/1) |
+| A2 | `InMemoryMoodRepository` and `SampleData` (14 days of entries) | Done | [#1](https://github.com/dlitvakk/mood-journal/pull/1) |
+| A3 | `FileMoodRepository`: JSON file, background writes, corrupt-file recovery, `AppDependencies` launch arguments | Done | [#3](https://github.com/dlitvakk/mood-journal/pull/3) |
+| A4 | `trackForMemoryLeaks` and the GitHub Actions workflow with a coverage gate | Done | [#1](https://github.com/dlitvakk/mood-journal/pull/1) |
+| A5 | Settings screen and daily reminders. The `deleteAll()` contract change went in its own pull request, as the plan requires | Contract change merged, screen in review | [#8](https://github.com/dlitvakk/mood-journal/pull/8) (contract), Settings pull request: link to add when it is opened |
+| A6 | This report | In progress | this pull request |
+
+### Work beyond the plan
+
+| What | Pull request |
+|---|---|
+| Custom tab bar icons (four vector assets, tinted by selection) | [#5](https://github.com/dlitvakk/mood-journal/pull/5) |
+| Lilac accent and an on-accent color, with contrast checks (WCAG AA) | [#6](https://github.com/dlitvakk/mood-journal/pull/6) |
+| Figma palette applied to the shared theme (lilac background, navy in dark mode, text and destructive colors), included in the Settings pull request | Settings pull request |
+| App icon | [#1](https://github.com/dlitvakk/mood-journal/pull/1) |
+| Archiving the finished OpenSpec changes into the main specs | [#2](https://github.com/dlitvakk/mood-journal/pull/2), [#4](https://github.com/dlitvakk/mood-journal/pull/4), [#7](https://github.com/dlitvakk/mood-journal/pull/7), [#9](https://github.com/dlitvakk/mood-journal/pull/9) |
+| Design in Figma: cloud mascot sheet (light, dark and blink variants per mood), three Today screen mockups and the app icon, made as the visual reference for the team | Figma file (the team link is added when it is shared) |
+
+### What exists because of Student A
+
+- **Models and contracts:** `Mood`, `MoodTag`, `MoodEntry` and the `MoodRepository` protocol, including `deleteAll()`.
+- **Data layer:** an in-memory repository for tests and for the other students' screens, and a file-backed repository that publishes changes at once and writes the whole file atomically on a private serial queue. A broken file is moved to `entries.corrupt.json` and logged instead of being lost.
+- **App shell:** `AppDependencies` (launch arguments `-uiTesting` and `-seedSampleData`), `TabBarController` with the four tabs and their accessibility identifiers, shared `Theme` tokens and a placeholder screen for unfinished tabs.
+- **Quality tooling:** `trackForMemoryLeaks`, a UI test target, and a CI workflow that runs the tests on a simulator and fails the build below 50% coverage.
+- **Settings:** a daily reminder switch and time picker, local notifications behind a `NotificationScheduling` protocol with permission handling, and a confirmed "Delete all entries" action.
+
+### Quality record
+
+- Every behavior change started with a failing test; mutation checks (deliberately breaking the code) confirmed that the lifetime, threading and contrast tests really fail when they should.
+- App coverage stayed above 96% on `main`; the CI gate is 50%.
+- Specs and design decisions for each change are in `openspec/` (active changes in `openspec/changes/`, finished ones in `openspec/changes/archive/` and `openspec/specs/`).
+
+## Student B: Today screen and the mascot
+
+Name: to be filled in by Student B
+
+| Task | What | Status | Pull request |
+|---|---|---|---|
+| B1 | `MascotView` | | |
+| B2 | `MascotEngine` | | |
+| B3 | `MoodPickerView`, shared component | | |
+| B4 | Today screen | | |
+| B5 | UI test: the main scenario | | |
+
+What I did, in my own words:
+
+## Student C: History and editing
+
+Name: to be filled in by Student C
+
+| Task | What | Status | Pull request |
+|---|---|---|---|
+| C1 | History screen | | |
+| C2 | Search and filter | | |
+| C3 | Entry details and editing | | |
+| C4 | UI test | | |
+
+What I did, in my own words:
+
+## Student D: Insights and the presentation
+
+Name: to be filled in by Student D
+
+| Task | What | Status | Pull request |
+|---|---|---|---|
+| D1 | `InsightsCalculator`, pure logic | | |
+| D2 | Insights screen | | |
+| D3 | UI test | | |
+| D4 | Presentation | | |
+
+What I did, in my own words:

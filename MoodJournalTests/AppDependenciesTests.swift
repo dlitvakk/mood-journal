@@ -80,4 +80,22 @@ final class AppDependenciesTests: XCTestCase {
         XCTAssertEqual(dependencies.now(), TestSupport.today)
         XCTAssertEqual(dependencies.calendar, TestSupport.calendar)
     }
+
+    func testNormalLaunchUsesTheSavedSettingsAndTheSystemScheduler() {
+        let dependencies = makeDependencies(arguments: [])
+        XCTAssertTrue(dependencies.settingsStore is UserDefaultsSettingsStore)
+        XCTAssertTrue(dependencies.notifications is UserNotificationScheduler)
+    }
+
+    func testUITestingUsesInMemorySettingsAndASchedulerThatNeverAsksTheSystem() {
+        let dependencies = makeDependencies(arguments: ["-uiTesting"])
+        XCTAssertTrue(dependencies.settingsStore is InMemorySettingsStore)
+        XCTAssertTrue(dependencies.notifications is AlwaysGrantingNotificationScheduler)
+    }
+
+    func testCreatingWithOnlyARepositoryStillProvidesSettingsAndAScheduler() {
+        let dependencies = AppDependencies(repository: InMemoryMoodRepository())
+        XCTAssertEqual(dependencies.settingsStore.reminder.time, .evening)
+        XCTAssertNotNil(dependencies.notifications)
+    }
 }

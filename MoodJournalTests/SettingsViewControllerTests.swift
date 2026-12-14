@@ -108,6 +108,7 @@ final class SettingsViewControllerTests: XCTestCase {
         let fixture = makeFixture(reminder: ReminderSettings(isEnabled: true, time: .evening))
         XCTAssertEqual(reminderSwitch(fixture.sut)?.accessibilityLabel, "Daily reminder")
         XCTAssertEqual(timePicker(fixture.sut)?.accessibilityLabel, "Reminder time")
+        XCTAssertEqual(cell(fixture.sut, 0, 1).accessibilityIdentifier, "settings.timePicker")
         XCTAssertEqual(cell(fixture.sut, 1, 0).accessibilityIdentifier, "settings.deleteAll")
         XCTAssertTrue(cell(fixture.sut, 1, 0).accessibilityTraits.contains(.button))
     }
@@ -187,5 +188,23 @@ final class SettingsViewControllerTests: XCTestCase {
 
     func testTitleIsSettings() {
         XCTAssertEqual(makeFixture().sut.title, "Settings")
+    }
+
+    func testControlRowsPlaceTheControlBesideTheTitleAndStackItAtAccessibilitySizes() {
+        let control = UISwitch()
+        let sut = SettingsRowCell(title: "Daily reminder", control: control)
+        trackForMemoryLeaks(sut)
+        sut.apply(UITraitCollection(preferredContentSizeCategory: .large))
+        XCTAssertEqual(sut.stackAxis, .horizontal)
+        sut.apply(UITraitCollection(preferredContentSizeCategory: .accessibilityExtraExtraExtraLarge))
+        XCTAssertEqual(sut.stackAxis, .vertical)
+        sut.apply(UITraitCollection(preferredContentSizeCategory: .medium))
+        XCTAssertEqual(sut.stackAxis, .horizontal)
+    }
+
+    func testTitleOfAControlRowWrapsInsteadOfTruncating() {
+        let sut = SettingsRowCell(title: "Daily reminder", control: UISwitch())
+        XCTAssertEqual(sut.titleLabel.numberOfLines, 0)
+        XCTAssertTrue(sut.titleLabel.adjustsFontForContentSizeCategory)
     }
 }

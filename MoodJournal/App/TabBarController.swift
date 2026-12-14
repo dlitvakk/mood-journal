@@ -38,9 +38,10 @@ final class TabBarController: UITabBarController {
     }
 
     private func makeSettings() -> UIViewController {
-        wrap(PlaceholderViewController(title: "Settings", symbolName: "gearshape",
-                                       message: "Reminders and preferences will live here."),
-             symbol: "gearshape", id: "tab.settings")
+        let viewModel = SettingsViewModel(store: dependencies.settingsStore,
+                                          scheduler: dependencies.notifications,
+                                          repository: dependencies.repository)
+        return wrap(SettingsViewController(viewModel: viewModel), symbol: "gearshape", id: "tab.settings")
     }
 
     private func wrap(_ root: UIViewController, symbol: String, id: String) -> UINavigationController {

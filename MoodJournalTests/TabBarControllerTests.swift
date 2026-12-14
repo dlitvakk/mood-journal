@@ -60,4 +60,11 @@ final class TabBarControllerTests: XCTestCase {
         XCTAssertEqual(placeholder.title, "T")
         XCTAssertFalse(placeholder.view.subviews.isEmpty)
     }
+
+    func testSettingsTabShowsTheSettingsScreenNotAPlaceholder() {
+        let sut = makeSUT()
+        let root = (sut.viewControllers?[3] as? UINavigationController)?.viewControllers.first
+        XCTAssertTrue(root is SettingsViewController)
+        XCTAssertEqual(root?.title, "Settings")
+    }
 }

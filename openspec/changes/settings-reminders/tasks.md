@@ -22,10 +22,10 @@
 
 ## 5. Wiring and verification
 
-- [ ] 5.1 Write the tests first: `AppDependencies` provides a store and scheduler by default and in-memory ones with `-uiTesting`, the Settings tab root is the Settings screen, a UI test turns the reminder on and sees the picker and cancels a delete-all confirmation; see them fail
-- [ ] 5.2 Add the dependencies and replace the placeholder in `makeSettings`; verify the tests pass
-- [ ] 5.3 Run the full suite with coverage and look at the screen on the simulator in light and dark mode and at the largest Dynamic Type size; verify it passes, coverage stays above 50% and the layout holds
-- [ ] 5.4 Run `openspec validate settings-reminders --strict`; verify it passes
+- [x] 5.1 Write the tests first: `AppDependencies` provides a store and scheduler by default and in-memory ones with `-uiTesting`, the Settings tab root is the Settings screen, a UI test turns the reminder on and sees the picker and cancels a delete-all confirmation; see them fail
+- [x] 5.2 Add the dependencies and replace the placeholder in `makeSettings`; verify the tests pass
+- [x] 5.3 Run the full suite with coverage and look at the screen on the simulator in light and dark mode and at the largest Dynamic Type size; verify it passes, coverage stays above 50% and the layout holds
+- [x] 5.4 Run `openspec validate settings-reminders --strict`; verify it passes
 
 ## Workflow follow-up
 

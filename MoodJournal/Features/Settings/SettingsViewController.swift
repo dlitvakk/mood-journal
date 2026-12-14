@@ -114,29 +114,31 @@ final class SettingsViewController: UITableViewController {
     }
 
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = UITableViewCell()
-        var content = cell.defaultContentConfiguration()
-        content.textProperties.font = .rounded(.body)
-        content.textProperties.adjustsFontForContentSizeCategory = true
-        cell.backgroundColor = Theme.card
         switch (Section(rawValue: indexPath.section), indexPath.row) {
         case (.reminder, 0):
-            content.text = "Daily reminder"
-            cell.accessoryView = reminderSwitch
-            cell.selectionStyle = .none
+            return SettingsRowCell(title: "Daily reminder", control: reminderSwitch)
         case (.reminder, _):
-            content.text = "Reminder time"
             timePicker.sizeToFit()
-            cell.accessoryView = timePicker
-            cell.selectionStyle = .none
+            let cell = SettingsRowCell(title: "Reminder time", control: timePicker)
+            cell.accessibilityIdentifier = "settings.timePicker"
+            return cell
         default:
-            content.text = "Delete all entries"
-            content.textProperties.color = .systemRed
-            content.textProperties.alignment = .center
-            cell.accessibilityIdentifier = "settings.deleteAll"
-            cell.accessibilityTraits = .button
+            return makeDeleteCell()
         }
+    }
+
+    private func makeDeleteCell() -> UITableViewCell {
+        let cell = UITableViewCell()
+        var content = cell.defaultContentConfiguration()
+        content.text = "Delete all entries"
+        content.textProperties.font = .rounded(.body)
+        content.textProperties.adjustsFontForContentSizeCategory = true
+        content.textProperties.color = .systemRed
+        content.textProperties.alignment = .center
         cell.contentConfiguration = content
+        cell.backgroundColor = Theme.card
+        cell.accessibilityIdentifier = "settings.deleteAll"
+        cell.accessibilityTraits = .button
         return cell
     }
 

@@ -58,7 +58,7 @@ The screen SHALL show `insights.streak` ("Streak", "N days", or "1 day"), `insig
 - **THEN** `insights.streak` reads "Streak: 1 day" to VoiceOver
 
 #### Scenario: Tags listed
-- **WHEN** the summary has impacts for sport (+1.25) and sleep (−0.8)
+- **WHEN** the summary has impacts for sport (+1.26) and sleep (−0.8)
 - **THEN** the card lists "Sport +1.3" then "Sleep −0.8"
 
 #### Scenario: No tags

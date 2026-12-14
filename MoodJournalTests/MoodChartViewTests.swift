@@ -1,1 +1,86 @@
 import XCTest
+@testable import MoodJournal
+
+final class MoodChartViewTests: XCTestCase {
+    private let calendar = TestSupport.calendar
+    private let chartSize = CGRect(x: 0, y: 0, width: 320, height: 160)
+    private let week = 7
+
+    private func makeSUT() -> MoodChartView {
+        let sut = MoodChartView(calendar: calendar, reduceMotion: { true })
+        sut.frame = chartSize
+        trackForMemoryLeaks(sut)
+        return sut
+    }
+
+    private func days(_ averages: [Double?]) -> [DayAverage] {
+        let lastDay = calendar.startOfDay(for: TestSupport.today)
+        return averages.enumerated().map { index, average in
+            let day = calendar.date(byAdding: .day, value: index - (averages.count - 1), to: lastDay)!
+            return DayAverage(day: day, average: average)
+        }
+    }
+
+    private func isDashed(_ bar: CAShapeLayer) -> Bool { bar.lineDashPattern != nil }
+
+    func testDrawsOneBarPerDayWithDashedOutlinesForEmptyDays() {
+        let sut = makeSUT()
+
+        sut.update(days: days([3, nil, 4, 5, nil, 2, 1]), animated: false)
+        sut.layoutIfNeeded()
+
+        XCTAssertEqual(sut.bars.count, week)
+        XCTAssertEqual(sut.bars.filter(isDashed).count, 2)
+        XCTAssertTrue(sut.bars.filter(isDashed).allSatisfy { $0.fillColor == nil })
+    }
+
+    func testBarUsesTheNearestMoodColor() {
+        let sut = makeSUT()
+
+        sut.update(days: days([4.6]), animated: false)
+        sut.layoutIfNeeded()
+
+        let expected = Mood.great.color.resolvedColor(with: sut.traitCollection).cgColor
+        XCTAssertEqual(sut.bars.first?.fillColor, expected)
+    }
+
+    func testHigherAveragesDrawTallerBars() {
+        let sut = makeSUT()
+
+        sut.update(days: days([1, 5]), animated: false)
+        sut.layoutIfNeeded()
+
+        let heights = sut.bars.map { $0.path?.boundingBox.height ?? 0 }
+        XCTAssertGreaterThan(heights[1], heights[0])
+        XCTAssertGreaterThan(heights[0], 0)
+    }
+
+    func testVoiceOverSummarizesTheAverageMood() {
+        let sut = makeSUT()
+
+        sut.update(days: days([4, 4, 4, 4, 5, nil, nil]), animated: false)
+
+        XCTAssertTrue(sut.isAccessibilityElement)
+        XCTAssertEqual(sut.accessibilityIdentifier, "insights.chart")
+        XCTAssertEqual(sut.accessibilityLabel, "Average mood over 7 days: Good")
+    }
+
+    func testVoiceOverSaysWhenThePeriodHasNoEntries() {
+        let sut = makeSUT()
+
+        sut.update(days: days(Array(repeating: nil, count: week)), animated: false)
+
+        XCTAssertEqual(sut.accessibilityLabel, "No entries in the last 7 days")
+    }
+
+    func testUpdatingReplacesTheBars() {
+        let sut = makeSUT()
+        sut.update(days: days(Array(repeating: 3, count: week)), animated: false)
+
+        sut.update(days: days(Array(repeating: 3, count: 30)), animated: true)
+        sut.layoutIfNeeded()
+
+        XCTAssertEqual(sut.bars.count, 30)
+        XCTAssertEqual(sut.layer.sublayers?.compactMap { $0 as? CAShapeLayer }.count, 30)
+    }
+}

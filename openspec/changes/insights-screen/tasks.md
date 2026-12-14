@@ -6,8 +6,8 @@
 
 ## 2. Chart
 
-- [ ] 2.1 Write `MoodChartViewTests` first (bar count, dashed empty days, nearest-mood color, VoiceOver summary for data and for an empty period) and see them fail
-- [ ] 2.2 Implement `MoodChartView` with `CAShapeLayer` bars, weekday labels for 7 days and the grow animation; verify the tests pass
+- [x] 2.1 Write `MoodChartViewTests` first (bar count, dashed empty days, nearest-mood color, VoiceOver summary for data and for an empty period) and see them fail
+- [x] 2.2 Implement `MoodChartView` with `CAShapeLayer` bars, weekday labels for 7 days and the grow animation; verify the tests pass
 
 ## 3. Screen
 

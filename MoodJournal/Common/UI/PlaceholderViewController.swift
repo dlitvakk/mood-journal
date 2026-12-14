@@ -27,7 +27,7 @@ final class PlaceholderViewController: UIViewController {
         let label = UILabel()
         label.text = message
         label.font = .rounded(.body)
-        label.textColor = .secondaryLabel
+        label.textColor = Theme.textSecondary
         label.textAlignment = .center
         label.numberOfLines = 0
         label.adjustsFontForContentSizeCategory = true

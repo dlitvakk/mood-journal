@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		8449B23070B951E98D768420 /* TodayUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9073FFF8901452659105DB8C /* TodayUITests.swift */; };
+		5CFE0E20065E5766A689EE7F /* TodayViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9C52272E2655B89AF5F2D8B /* TodayViewController.swift */; };
+		D72EA7ACDA195B97A9651A5B /* TodayViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1563880F4325A11A248A198 /* TodayViewModel.swift */; };
+		4605256771CE59FB973D412E /* TodayViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D35F26DF35255A229E65EEEB /* TodayViewModelTests.swift */; };
 		E3DBE77D530E53009CEEAE6C /* MascotArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A83D86BF435598C9B703A3E /* MascotArtwork.swift */; };
 		CC0C052B652C5C9193C413D2 /* MascotEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 148D3EAE6A775142B9791D4E /* MascotEngine.swift */; };
 		17F3238885D35CC0A80CB495 /* MascotView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51B7EBDEC6085343B5401D2E /* MascotView.swift */; };
@@ -74,6 +78,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		9073FFF8901452659105DB8C /* TodayUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayUITests.swift; sourceTree = "<group>"; };
+		F9C52272E2655B89AF5F2D8B /* TodayViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayViewController.swift; sourceTree = "<group>"; };
+		F1563880F4325A11A248A198 /* TodayViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayViewModel.swift; sourceTree = "<group>"; };
+		D35F26DF35255A229E65EEEB /* TodayViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayViewModelTests.swift; sourceTree = "<group>"; };
 		9A83D86BF435598C9B703A3E /* MascotArtwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MascotArtwork.swift; sourceTree = "<group>"; };
 		148D3EAE6A775142B9791D4E /* MascotEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MascotEngine.swift; sourceTree = "<group>"; };
 		51B7EBDEC6085343B5401D2E /* MascotView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MascotView.swift; sourceTree = "<group>"; };
@@ -134,6 +142,8 @@
 				9A83D86BF435598C9B703A3E /* MascotArtwork.swift */,
 				148D3EAE6A775142B9791D4E /* MascotEngine.swift */,
 				51B7EBDEC6085343B5401D2E /* MascotView.swift */,
+				F9C52272E2655B89AF5F2D8B /* TodayViewController.swift */,
+				F1563880F4325A11A248A198 /* TodayViewModel.swift */,
 			);
 			path = Today;
 			sourceTree = "<group>";
@@ -266,6 +276,7 @@
 			children = (
 				9C24AB30EB49F828A8317E77 /* AppLaunchUITests.swift */,
 				338C0F24A2CCD62A90D584C6 /* SettingsUITests.swift */,
+				9073FFF8901452659105DB8C /* TodayUITests.swift */,
 			);
 			path = MoodJournalUITests;
 			sourceTree = "<group>";
@@ -279,6 +290,7 @@
 				53DD3B528E8D9A30467CB476 /* InsightsCalculatorTests.swift */,
 				3FF434A3AFDC5509BC7036C8 /* MascotEngineTests.swift */,
 				C1C7D0B77D045C44A066A89D /* MascotViewTests.swift */,
+				D35F26DF35255A229E65EEEB /* TodayViewModelTests.swift */,
 				72EF5DAE63BB192FFD370B7F /* ModelsTests.swift */,
 				44D7F6A39FF644EBBF273415 /* MoodPickerViewTests.swift */,
 				921730EDEDBA79669A7B3128 /* MoodRepositoryDefaultsTests.swift */,
@@ -407,6 +419,7 @@
 			files = (
 				057C6A982D88DA50168870E2 /* AppLaunchUITests.swift in Sources */,
 				9C0617B8CC70BF66557E7AD8 /* SettingsUITests.swift in Sources */,
+				8449B23070B951E98D768420 /* TodayUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -420,6 +433,7 @@
 				E7D9A0509068D7D59B7BE36E /* InsightsCalculatorTests.swift in Sources */,
 				078B5821DC1A5817BCB326F5 /* MascotEngineTests.swift in Sources */,
 				D4E826AB3DD75007A034582B /* MascotViewTests.swift in Sources */,
+				4605256771CE59FB973D412E /* TodayViewModelTests.swift in Sources */,
 				366242B9F3317576AB06E7EE /* ModelsTests.swift in Sources */,
 				43280A2E26FF49D2B3CA7085 /* MoodPickerViewTests.swift in Sources */,
 				0BD631D66B4F5B10680EE546 /* MoodRepositoryDefaultsTests.swift in Sources */,
@@ -449,6 +463,8 @@
 				E3DBE77D530E53009CEEAE6C /* MascotArtwork.swift in Sources */,
 				CC0C052B652C5C9193C413D2 /* MascotEngine.swift in Sources */,
 				17F3238885D35CC0A80CB495 /* MascotView.swift in Sources */,
+				5CFE0E20065E5766A689EE7F /* TodayViewController.swift in Sources */,
+				D72EA7ACDA195B97A9651A5B /* TodayViewModel.swift in Sources */,
 				170F601E4DFDFADD39E16E40 /* Mood+UI.swift in Sources */,
 				DC279603CFD78AE5A9B02769 /* Mood.swift in Sources */,
 				D59E9387E5CCC95C2916A49A /* MoodEntry.swift in Sources */,

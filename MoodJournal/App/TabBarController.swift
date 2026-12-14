@@ -20,9 +20,10 @@ final class TabBarController: UITabBarController {
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
     private func makeToday() -> UIViewController {
-        wrap(PlaceholderViewController(title: "Today", symbolName: "face.smiling",
-                                       message: "The mascot and mood check-in will live here."),
-             symbol: "face.smiling", id: "tab.today")
+        let engine = MascotEngine(calendar: dependencies.calendar, now: dependencies.now)
+        let viewModel = TodayViewModel(repository: dependencies.repository, engine: engine,
+                                       calendar: dependencies.calendar, now: dependencies.now)
+        return wrap(TodayViewController(viewModel: viewModel), symbol: "face.smiling", id: "tab.today")
     }
 
     private func makeHistory() -> UIViewController {

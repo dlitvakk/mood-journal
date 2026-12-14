@@ -6,6 +6,7 @@ final class InsightsViewModelTests: XCTestCase {
     private var cancellables = Set<AnyCancellable>()
     private let queue = DispatchQueue(label: "insights.view-model.tests")
     private let maxTopTags = 3
+    private let calculator = InsightsCalculator(calendar: TestSupport.calendar)
 
     override func tearDown() {
         cancellables.removeAll()
@@ -15,7 +16,7 @@ final class InsightsViewModelTests: XCTestCase {
     private func makeSUT(entries: [MoodEntry] = []) -> (InsightsViewModel, InMemoryMoodRepository) {
         let repository = InMemoryMoodRepository(entries: entries)
         let sut = InsightsViewModel(repository: repository,
-                                    calculator: InsightsCalculator(calendar: TestSupport.calendar),
+                                    calculator: calculator,
                                     now: { TestSupport.today },
                                     queue: queue)
         trackForMemoryLeaks(sut)
@@ -50,13 +51,13 @@ final class InsightsViewModelTests: XCTestCase {
 
     func testStateIsLoadingUntilTheBackgroundQueueRuns() {
         queue.suspend()
+        defer { queue.resume() }
         let (sut, _) = makeSUT(entries: [TestSupport.entry()])
         let received = states(of: sut)
 
         RunLoop.main.run(until: Date().addingTimeInterval(0.1))
 
         XCTAssertEqual(received(), [.loading])
-        queue.resume()
     }
 
     func testNoEntriesGivesTheEmptyState() {
@@ -74,9 +75,11 @@ final class InsightsViewModelTests: XCTestCase {
         let loaded = summary(waitForState(of: sut, where: isLoaded))
 
         XCTAssertEqual(loaded?.period, .week)
+        let daysWithEntries = 3
         XCTAssertEqual(loaded?.days.count, InsightsViewModel.Period.week.rawValue)
-        XCTAssertEqual(loaded?.days.last?.average, 5)
-        XCTAssertEqual(loaded?.streak, 3)
+        XCTAssertEqual(loaded?.days.last?.day, TestSupport.calendar.startOfDay(for: TestSupport.today))
+        XCTAssertEqual(loaded?.days.last?.average, Double(Mood.great.rawValue))
+        XCTAssertEqual(loaded?.streak, daysWithEntries)
         XCTAssertEqual(loaded?.mostFrequentMood, .great)
         XCTAssertEqual(loaded?.topTags.map(\.tag), [.sport])
     }
@@ -90,6 +93,19 @@ final class InsightsViewModelTests: XCTestCase {
         let loaded = summary(waitForState(of: sut, where: isLoaded))
 
         XCTAssertEqual(loaded?.topTags.count, maxTopTags)
+        XCTAssertEqual(loaded?.topTags, Array(calculator.tagImpacts(entries).prefix(maxTopTags)))
+    }
+
+    func testEntriesLaterTodayCountTowardsTheSummary() {
+        let laterToday = TestSupport.today.addingTimeInterval(60 * 60)
+        let entries = (0..<3).map { _ in MoodEntry(id: UUID(), date: laterToday, mood: .great, tags: [.sport], note: "") }
+            + [TestSupport.entry(daysAgo: 1, mood: .bad)]
+        let (sut, _) = makeSUT(entries: entries)
+
+        let loaded = summary(waitForState(of: sut, where: isLoaded))
+
+        XCTAssertEqual(loaded?.mostFrequentMood, .great)
+        XCTAssertEqual(loaded?.topTags.map(\.tag), [.sport])
     }
 
     func testOnlyOldEntriesStillGiveAnEmptyLoadedWeek() {

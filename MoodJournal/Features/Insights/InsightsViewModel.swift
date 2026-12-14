@@ -30,9 +30,9 @@ final class InsightsViewModel {
     init(repository: MoodRepository,
          calculator: InsightsCalculator,
          now: @escaping () -> Date = Date.init,
-         queue: DispatchQueue = .global(qos: .userInitiated)) {
+         queue: DispatchQueue = DispatchQueue(label: "insights.compute", qos: .userInitiated)) {
         cancellable = repository.entriesPublisher
-            .combineLatest(periodSubject)
+            .combineLatest(periodSubject.removeDuplicates())
             .receive(on: queue)
             .map { entries, period in Self.state(entries: entries, period: period, calculator: calculator, today: now()) }
             .receive(on: DispatchQueue.main)
@@ -49,8 +49,8 @@ final class InsightsViewModel {
                               calculator: InsightsCalculator, today: Date) -> State {
         guard !entries.isEmpty else { return .empty }
         let days = calculator.dailyAverages(entries, days: period.rawValue, endingAt: today)
-        let windowStart = days.first?.day ?? today
-        let inPeriod = entries.filter { $0.date >= windowStart && $0.date <= today }
+        let windowDays = Set(days.map(\.day))
+        let inPeriod = entries.filter { windowDays.contains(calculator.calendar.startOfDay(for: $0.date)) }
         return .loaded(Summary(period: period,
                                days: days,
                                streak: calculator.streak(entries, today: today),

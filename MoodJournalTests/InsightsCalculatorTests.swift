@@ -129,4 +129,47 @@ final class InsightsCalculatorTests: XCTestCase {
     func testMostFrequentMoodForNoEntriesIsNil() {
         XCTAssertNil(sut.mostFrequentMood([]))
     }
+
+    // MARK: tagImpacts
+
+    private func entries(_ count: Int, mood: Mood, tags: Set<MoodTag>) -> [MoodEntry] {
+        (0..<count).map { _ in entry(daysAgo: 0, mood: mood, tags: tags) }
+    }
+
+    func testTagImpactsReturnsPositiveAndNegativeDeltasAgainstTheOverallMean() {
+        let all = entries(3, mood: .great, tags: [.sport]) + entries(3, mood: .bad, tags: [.sleep])
+
+        let impacts = sut.tagImpacts(all)
+
+        XCTAssertEqual(impacts, [TagImpact(tag: .sleep, delta: -1.5), TagImpact(tag: .sport, delta: 1.5)])
+    }
+
+    func testTagImpactsSkipsATagOnFewerThanThreeEntries() {
+        let all = entries(3, mood: .great, tags: [.sport]) + entries(2, mood: .awful, tags: [.work])
+
+        XCTAssertEqual(sut.tagImpacts(all).map(\.tag), [.sport])
+    }
+
+    func testTagImpactsSortsByMagnitudeDescending() {
+        // overall mean 3: sleep entries average 2 (delta -1), friends entries average 3.5 (delta +0.5)
+        let all = entries(3, mood: .bad, tags: [.sleep])
+            + entries(1, mood: .good, tags: [])
+            + entries(2, mood: .okay, tags: [.friends])
+            + entries(2, mood: .good, tags: [.friends])
+
+        let impacts = sut.tagImpacts(all)
+
+        XCTAssertEqual(impacts.map(\.tag), [.sleep, .friends])
+        XCTAssertEqual(impacts.map(\.delta), [-1, 0.5])
+    }
+
+    func testTagImpactsKeepsTagOrderOnEqualMagnitude() {
+        let all = entries(3, mood: .great, tags: [.weather, .study]) + entries(3, mood: .bad, tags: [])
+
+        XCTAssertEqual(sut.tagImpacts(all).map(\.tag), [.study, .weather])
+    }
+
+    func testTagImpactsForNoEntriesIsEmpty() {
+        XCTAssertEqual(sut.tagImpacts([]), [])
+    }
 }

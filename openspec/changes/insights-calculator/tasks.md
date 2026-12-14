@@ -16,13 +16,13 @@
 
 ## 4. Tag impact
 
-- [ ] 4.1 Write the `tagImpacts` tests first (positive and negative tags, tag on 2 entries skipped, sorting by magnitude, stable order on equal magnitude, empty) and see them fail
-- [ ] 4.2 Add `TagImpact` and implement `tagImpacts`; verify the tests pass
+- [x] 4.1 Write the `tagImpacts` tests first (positive and negative tags, tag on 2 entries skipped, sorting by magnitude, stable order on equal magnitude, empty) and see them fail
+- [x] 4.2 Add `TagImpact` and implement `tagImpacts`; verify the tests pass
 
 ## 5. Integration
 
-- [ ] 5.1 Run the full suite (unit and UI tests) with coverage; verify it passes and app coverage stays above 50%
-- [ ] 5.2 Run `openspec validate insights-calculator --strict`; verify it passes
+- [x] 5.1 Run the full suite (unit and UI tests) with coverage; verify it passes and app coverage stays above 50%
+- [x] 5.2 Run `openspec validate insights-calculator --strict`; verify it passes
 
 ## Workflow follow-up
 

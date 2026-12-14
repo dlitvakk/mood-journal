@@ -29,6 +29,10 @@ Turns a list of mood entries into the statistics the Insights screen shows: dail
 - **WHEN** the window runs from November into December
 - **THEN** the days are consecutive calendar days with no gap or duplicate
 
+#### Scenario: Day without midnight
+- **WHEN** the calendar's time zone skips midnight for daylight saving (America/Santiago on 2026-09-06) and each of the last three days has an entry
+- **THEN** all three days have an average
+
 #### Scenario: Entries outside the window
 - **WHEN** an entry is older than the window or later than the last day
 - **THEN** it does not affect any average
@@ -59,6 +63,14 @@ Turns a list of mood entries into the statistics the Insights screen shows: dail
 #### Scenario: Empty input
 - **WHEN** there are no entries
 - **THEN** the streak is 0
+
+#### Scenario: Entries after today
+- **WHEN** the only entry is tomorrow
+- **THEN** the streak is 0
+
+#### Scenario: Day without midnight
+- **WHEN** the calendar's time zone skips midnight for daylight saving and the last three days each have an entry
+- **THEN** the streak is 3
 
 ### Requirement: Most frequent mood
 `InsightsCalculator.mostFrequentMood(_:)` SHALL return the mood that occurs most often, the better mood on a tie, and `nil` for no entries.

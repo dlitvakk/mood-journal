@@ -20,7 +20,7 @@ struct InsightsCalculator {
         let byDay = Dictionary(grouping: entries) { calendar.startOfDay(for: $0.date) }
         let lastDay = calendar.startOfDay(for: today)
         return (0..<days).reversed().map { daysBack in
-            let day = calendar.date(byAdding: .day, value: -daysBack, to: lastDay)!
+            let day = self.day(daysBack, before: lastDay)
             return DayAverage(day: day, average: byDay[day].map(Self.meanMood))
         }
     }
@@ -29,12 +29,12 @@ struct InsightsCalculator {
         let loggedDays = Set(entries.map { calendar.startOfDay(for: $0.date) })
         var day = calendar.startOfDay(for: today)
         if !loggedDays.contains(day) {
-            day = calendar.date(byAdding: .day, value: -1, to: day)!
+            day = self.day(1, before: day)
         }
         var count = 0
         while loggedDays.contains(day) {
             count += 1
-            day = calendar.date(byAdding: .day, value: -1, to: day)!
+            day = self.day(1, before: day)
         }
         return count
     }
@@ -56,6 +56,11 @@ struct InsightsCalculator {
         return impacts.enumerated()
             .sorted { (abs($0.element.delta), -$0.offset) > (abs($1.element.delta), -$1.offset) }
             .map(\.element)
+    }
+
+    // Re-taking startOfDay matters where daylight saving skips midnight: there the day starts at 01:00.
+    private func day(_ count: Int, before day: Date) -> Date {
+        calendar.startOfDay(for: calendar.date(byAdding: .day, value: -count, to: day)!)
     }
 
     private static func meanMood(_ entries: [MoodEntry]) -> Double {

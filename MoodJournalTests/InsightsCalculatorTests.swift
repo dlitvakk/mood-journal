@@ -5,6 +5,7 @@ final class InsightsCalculatorTests: XCTestCase {
     private let calendar = TestSupport.calendar
     private lazy var sut = InsightsCalculator(calendar: calendar)
     private let week = 7
+    private let halfHour: TimeInterval = 30 * 60
 
     private func day(_ daysAgo: Int) -> Date {
         calendar.date(byAdding: .day, value: -daysAgo, to: calendar.startOfDay(for: TestSupport.today))!
@@ -16,6 +17,22 @@ final class InsightsCalculatorTests: XCTestCase {
 
     private func entry(daysAgo: Int, mood: Mood = .okay, tags: Set<MoodTag> = []) -> MoodEntry {
         TestSupport.entry(daysAgo: daysAgo, mood: mood, tags: tags)
+    }
+
+    private func entries(_ count: Int, mood: Mood, tags: Set<MoodTag>) -> [MoodEntry] {
+        (0..<count).map { _ in entry(daysAgo: 0, mood: mood, tags: tags) }
+    }
+
+    /// Chile moves clocks from 00:00 to 01:00 on 2026-09-06, so that day has no midnight.
+    private func santiagoCalculatorOnDayWithoutMidnight() -> (InsightsCalculator, today: Date) {
+        var santiago = Calendar(identifier: .gregorian)
+        santiago.timeZone = TimeZone(identifier: "America/Santiago")!
+        let today = santiago.date(from: DateComponents(year: 2026, month: 9, day: 6, hour: 12))!
+        return (InsightsCalculator(calendar: santiago), today)
+    }
+
+    private func santiagoEntries(endingAt today: Date, days: Int) -> [MoodEntry] {
+        (0..<days).map { entry(on: today.addingTimeInterval(-Double($0) * 24 * 60 * 60)) }
     }
 
     // MARK: dailyAverages
@@ -49,8 +66,8 @@ final class InsightsCalculatorTests: XCTestCase {
 
     func testDailyAveragesSplitsEntriesAtMidnight() {
         let midnight = day(0)
-        let beforeMidnight = entry(on: midnight.addingTimeInterval(-30 * 60), mood: .awful)
-        let afterMidnight = entry(on: midnight.addingTimeInterval(30 * 60), mood: .great)
+        let beforeMidnight = entry(on: midnight.addingTimeInterval(-halfHour), mood: .awful)
+        let afterMidnight = entry(on: midnight.addingTimeInterval(halfHour), mood: .great)
 
         let averages = sut.dailyAverages([beforeMidnight, afterMidnight], days: 2, endingAt: TestSupport.today)
 
@@ -75,6 +92,21 @@ final class InsightsCalculatorTests: XCTestCase {
         let averages = sut.dailyAverages([tooOld, tomorrow, inside], days: 2, endingAt: TestSupport.today)
 
         XCTAssertEqual(averages.map(\.average), [nil, 5])
+    }
+
+    func testDailyAveragesForOneEntry() {
+        let averages = sut.dailyAverages([entry(daysAgo: 1, mood: .good)], days: 2, endingAt: TestSupport.today)
+
+        XCTAssertEqual(averages.map(\.average), [4, nil])
+    }
+
+    func testDailyAveragesFindsEntriesBeforeADayWithoutMidnight() {
+        let (santiagoSut, today) = santiagoCalculatorOnDayWithoutMidnight()
+        let entries = santiagoEntries(endingAt: today, days: 3)
+
+        let averages = santiagoSut.dailyAverages(entries, days: 3, endingAt: today)
+
+        XCTAssertEqual(averages.map(\.average), [3, 3, 3])
     }
 
     func testDailyAveragesForANonPositiveWindowIsEmpty() {
@@ -108,6 +140,22 @@ final class InsightsCalculatorTests: XCTestCase {
         XCTAssertEqual(sut.streak(entries, today: TestSupport.today), 1)
     }
 
+    func testStreakForOneEntryToday() {
+        XCTAssertEqual(sut.streak([entry(daysAgo: 0)], today: TestSupport.today), 1)
+    }
+
+    func testStreakIgnoresEntriesAfterToday() {
+        let tomorrow = entry(on: calendar.date(byAdding: .day, value: 1, to: TestSupport.today)!)
+
+        XCTAssertEqual(sut.streak([tomorrow], today: TestSupport.today), 0)
+    }
+
+    func testStreakContinuesAcrossADayWithoutMidnight() {
+        let (santiagoSut, today) = santiagoCalculatorOnDayWithoutMidnight()
+
+        XCTAssertEqual(santiagoSut.streak(santiagoEntries(endingAt: today, days: 3), today: today), 3)
+    }
+
     func testStreakForNoEntriesIsZero() {
         XCTAssertEqual(sut.streak([], today: TestSupport.today), 0)
     }
@@ -126,15 +174,15 @@ final class InsightsCalculatorTests: XCTestCase {
         XCTAssertEqual(sut.mostFrequentMood(moods.map { entry(daysAgo: 0, mood: $0) }), .great)
     }
 
+    func testMostFrequentMoodForOneEntry() {
+        XCTAssertEqual(sut.mostFrequentMood([entry(daysAgo: 0, mood: .bad)]), .bad)
+    }
+
     func testMostFrequentMoodForNoEntriesIsNil() {
         XCTAssertNil(sut.mostFrequentMood([]))
     }
 
     // MARK: tagImpacts
-
-    private func entries(_ count: Int, mood: Mood, tags: Set<MoodTag>) -> [MoodEntry] {
-        (0..<count).map { _ in entry(daysAgo: 0, mood: mood, tags: tags) }
-    }
 
     func testTagImpactsReturnsPositiveAndNegativeDeltasAgainstTheOverallMean() {
         let all = entries(3, mood: .great, tags: [.sport]) + entries(3, mood: .bad, tags: [.sleep])
@@ -167,6 +215,10 @@ final class InsightsCalculatorTests: XCTestCase {
         let all = entries(3, mood: .great, tags: [.weather, .study]) + entries(3, mood: .bad, tags: [])
 
         XCTAssertEqual(sut.tagImpacts(all).map(\.tag), [.study, .weather])
+    }
+
+    func testTagImpactsForOneEntryIsEmpty() {
+        XCTAssertEqual(sut.tagImpacts([entry(daysAgo: 0, mood: .great, tags: [.sport])]), [])
     }
 
     func testTagImpactsForNoEntriesIsEmpty() {

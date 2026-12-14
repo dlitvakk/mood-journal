@@ -13,7 +13,7 @@
 
 - [x] 3.1 Write `InsightsViewControllerTests` first (empty state, first entry hides it, streak and top-mood wording, tag rows and the no-tags hint, 30 days via the segmented control, deallocation of controller and ViewModel) and see them fail
 - [x] 3.2 Implement `InsightsViewController`; verify the tests pass
-- [ ] 3.3 Update `TabBarControllerTests` first to expect `InsightsViewController` on the Insights tab, see it fail, then change `makeInsights`; verify it passes
+- [x] 3.3 Update `TabBarControllerTests` first to expect `InsightsViewController` on the Insights tab, see it fail, then change `makeInsights`; verify it passes
 
 ## 4. UI test and checks
 

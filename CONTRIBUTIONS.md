@@ -59,11 +59,11 @@ Name: Arsenii Klimenko (GitHub: ArseniiKlimenko)
 
 | Task | What | Status | Pull request |
 |---|---|---|---|
-| B1 | `MascotView` | Implemented and tested locally | Pending |
-| B2 | `MascotEngine` | Implemented and tested locally | Pending |
-| B3 | `MoodPickerView`, shared component | Implemented and tested locally | Pending |
-| B4 | Today screen | Implemented and tested locally | Pending |
-| B5 | UI test: the main scenario | Today flow passed. History check awaits C1. | Pending |
+| B1 | `MascotView` | Implemented and tested locally | [#15](https://github.com/dlitvakk/mood-journal/pull/15) |
+| B2 | `MascotEngine` | Implemented and tested locally | [#15](https://github.com/dlitvakk/mood-journal/pull/15) |
+| B3 | `MoodPickerView`, shared component | Implemented and tested locally | [#15](https://github.com/dlitvakk/mood-journal/pull/15) |
+| B4 | Today screen | Implemented and tested locally | [#15](https://github.com/dlitvakk/mood-journal/pull/15) |
+| B5 | UI test: the main scenario | Today flow passed. History check awaits C1. | [#15](https://github.com/dlitvakk/mood-journal/pull/15) |
 
 What I did, in my own words: I built the Today screen so users can pick a mood, add tags and a note, and save a check-in. I made the mood picker reusable so the team can use it when editing an entry in History. I recreated the cloud mascot from Figma so it changes as soon as a mood is selected and shows a new message after saving. Also I added unit tests for the mood picker, mascot reactions, and saving an entry and tested the full Today flow in the simulator.
 

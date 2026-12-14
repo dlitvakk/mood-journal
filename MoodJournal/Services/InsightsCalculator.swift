@@ -18,6 +18,25 @@ struct InsightsCalculator {
         }
     }
 
+    func streak(_ entries: [MoodEntry], today: Date) -> Int {
+        let loggedDays = Set(entries.map { calendar.startOfDay(for: $0.date) })
+        var day = calendar.startOfDay(for: today)
+        if !loggedDays.contains(day) {
+            day = calendar.date(byAdding: .day, value: -1, to: day)!
+        }
+        var count = 0
+        while loggedDays.contains(day) {
+            count += 1
+            day = calendar.date(byAdding: .day, value: -1, to: day)!
+        }
+        return count
+    }
+
+    func mostFrequentMood(_ entries: [MoodEntry]) -> Mood? {
+        let counts = Dictionary(grouping: entries, by: \.mood).mapValues(\.count)
+        return counts.max { ($0.value, $0.key) < ($1.value, $1.key) }?.key
+    }
+
     private static func meanMood(_ entries: [MoodEntry]) -> Double {
         Double(entries.reduce(0) { $0 + $1.mood.rawValue }) / Double(entries.count)
     }

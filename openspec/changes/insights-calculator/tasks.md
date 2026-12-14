@@ -11,8 +11,8 @@
 
 ## 3. Streak and most frequent mood
 
-- [ ] 3.1 Write the `streak` and `mostFrequentMood` tests first (through today, from yesterday, broken, several entries a day, empty; clear winner, tie, empty) and see them fail
-- [ ] 3.2 Implement `streak` and `mostFrequentMood`; verify the tests pass
+- [x] 3.1 Write the `streak` and `mostFrequentMood` tests first (through today, from yesterday, broken, several entries a day, empty; clear winner, tie, empty) and see them fail
+- [x] 3.2 Implement `streak` and `mostFrequentMood`; verify the tests pass
 
 ## 4. Tag impact
 

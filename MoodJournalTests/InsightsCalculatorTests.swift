@@ -81,4 +81,52 @@ final class InsightsCalculatorTests: XCTestCase {
         XCTAssertEqual(sut.dailyAverages([entry(daysAgo: 0)], days: 0, endingAt: TestSupport.today), [])
         XCTAssertEqual(sut.dailyAverages([entry(daysAgo: 0)], days: -1, endingAt: TestSupport.today), [])
     }
+
+    // MARK: streak
+
+    func testStreakCountsConsecutiveDaysEndingToday() {
+        let entries = [0, 1, 2, 4].map { entry(daysAgo: $0) }
+
+        XCTAssertEqual(sut.streak(entries, today: TestSupport.today), 3)
+    }
+
+    func testStreakEndsYesterdayWhenNothingIsLoggedToday() {
+        let entries = [1, 2].map { entry(daysAgo: $0) }
+
+        XCTAssertEqual(sut.streak(entries, today: TestSupport.today), 2)
+    }
+
+    func testStreakIsZeroWhenTodayAndYesterdayAreEmpty() {
+        let entries = [2, 3].map { entry(daysAgo: $0) }
+
+        XCTAssertEqual(sut.streak(entries, today: TestSupport.today), 0)
+    }
+
+    func testStreakCountsADayWithSeveralEntriesOnce() {
+        let entries = [entry(daysAgo: 0), entry(daysAgo: 0), entry(daysAgo: 0)]
+
+        XCTAssertEqual(sut.streak(entries, today: TestSupport.today), 1)
+    }
+
+    func testStreakForNoEntriesIsZero() {
+        XCTAssertEqual(sut.streak([], today: TestSupport.today), 0)
+    }
+
+    // MARK: mostFrequentMood
+
+    func testMostFrequentMoodPicksTheMostCommonMood() {
+        let moods: [Mood] = [.good, .bad, .good, .bad, .good]
+
+        XCTAssertEqual(sut.mostFrequentMood(moods.map { entry(daysAgo: 0, mood: $0) }), .good)
+    }
+
+    func testMostFrequentMoodPrefersTheBetterMoodOnATie() {
+        let moods: [Mood] = [.great, .bad, .bad, .great]
+
+        XCTAssertEqual(sut.mostFrequentMood(moods.map { entry(daysAgo: 0, mood: $0) }), .great)
+    }
+
+    func testMostFrequentMoodForNoEntriesIsNil() {
+        XCTAssertNil(sut.mostFrequentMood([]))
+    }
 }

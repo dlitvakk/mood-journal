@@ -7,7 +7,7 @@ Repository: https://github.com/dlitvakk/mood-journal
 | Student | Area | Section |
 |---|---|---|
 | A - Dana Litvak | Foundation, data, Settings and reminders | [Student A](#student-a-foundation-data-settings) |
-| B - ? | Today screen and the mascot | [Student B](#student-b-today-screen-and-the-mascot) |
+| B - Arsenii Klimenko | Today screen and the mascot | [Student B](#student-b-today-screen-and-the-mascot) |
 | C - ? | History and editing | [Student C](#student-c-history-and-editing) |
 | D - ? | Insights and the presentation | [Student D](#student-d-insights-and-the-presentation) |
 
@@ -55,7 +55,7 @@ Student A owns the project foundation that the other three students build on: th
 
 ## Student B: Today screen and the mascot
 
-Name: to be filled in by Student B
+Name: Arsenii Klimenko
 
 | Task | What | Status | Pull request |
 |---|---|---|---|
@@ -65,7 +65,7 @@ Name: to be filled in by Student B
 | B4 | Today screen | | |
 | B5 | UI test: the main scenario | | |
 
-What I did, in my own words:
+What I did, in my own words: I built the Today screen so users can pick a mood, add tags and a note, and save a check-in. I made the mood picker reusable so the team can use it when editing an entry in History. I recreated the cloud mascot from Figma so it changes as soon as a mood is selected and shows a new message after saving. Also I added unit tests for the mood picker, mascot reactions, and saving an entry and tested the full Today flow in the simulator.
 
 ## Student C: History and editing
 

@@ -77,10 +77,9 @@ final class InsightsViewController: UIViewController {
     private func configurePeriod() {
         period.selectedSegmentIndex = 0
         period.selectedSegmentTintColor = Theme.accent
-        period.setTitleTextAttributes([.foregroundColor: Theme.onAccent, .font: UIFont.rounded(.subheadline, weight: .semibold)],
-                                      for: .selected)
-        period.setTitleTextAttributes([.foregroundColor: Theme.textPrimary, .font: UIFont.rounded(.subheadline)],
-                                      for: .normal)
+        // System segmented controls keep a fixed text size; a scaled font would not fit the segments.
+        period.setTitleTextAttributes([.foregroundColor: Theme.onAccent], for: .selected)
+        period.setTitleTextAttributes([.foregroundColor: Theme.textPrimary], for: .normal)
         period.accessibilityIdentifier = "insights.period"
         period.addAction(UIAction { [weak self] action in
             guard let control = action.sender as? UISegmentedControl else { return }
@@ -124,6 +123,7 @@ final class InsightsViewController: UIViewController {
         tagsTitle.font = .rounded(.headline)
         tagsTitle.adjustsFontForContentSizeCategory = true
         tagsTitle.textColor = Theme.textPrimary
+        tagsTitle.numberOfLines = 0
         tagsTitle.accessibilityTraits.insert(.header)
         fill(tagsCard, with: [tagsTitle, tagRows])
         tagsCard.isAccessibilityElement = false

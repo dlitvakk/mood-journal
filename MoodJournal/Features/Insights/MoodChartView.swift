@@ -22,6 +22,8 @@ final class MoodChartView: UIView {
         isAccessibilityElement = true
         accessibilityIdentifier = "insights.chart"
         accessibilityTraits = .image
+        // Weekday letters are decoration (VoiceOver reads the summary); larger sizes would squeeze out the bars.
+        maximumContentSizeCategory = .extraExtraExtraLarge
         registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (view: MoodChartView, _) in
             view.setNeedsLayout()
         }

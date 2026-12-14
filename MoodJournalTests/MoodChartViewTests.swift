@@ -6,10 +6,10 @@ final class MoodChartViewTests: XCTestCase {
     private let chartSize = CGRect(x: 0, y: 0, width: 320, height: 160)
     private let week = 7
 
-    private func makeSUT() -> MoodChartView {
+    private func makeSUT(trackingLeaks: Bool = true) -> MoodChartView {
         let sut = MoodChartView(calendar: calendar, reduceMotion: { true })
         sut.frame = chartSize
-        trackForMemoryLeaks(sut)
+        if trackingLeaks { trackForMemoryLeaks(sut) }
         return sut
     }
 
@@ -53,6 +53,23 @@ final class MoodChartViewTests: XCTestCase {
         let heights = sut.bars.map { $0.path?.boundingBox.height ?? 0 }
         XCTAssertGreaterThan(heights[1], heights[0])
         XCTAssertGreaterThan(heights[0], 0)
+    }
+
+    func testLargestTextSizeLeavesMostOfTheHeightToTheBars() {
+        // The window keeps its subview until the test ends, so this test skips the leak check.
+        let sut = makeSUT(trackingLeaks: false)
+        let window = UIWindow(frame: chartSize)
+        window.traitOverrides.preferredContentSizeCategory = .accessibilityExtraExtraExtraLarge
+        window.addSubview(sut)
+        window.isHidden = false
+        addTeardownBlock { window.isHidden = true }
+        let minimumPlotShare: CGFloat = 0.75
+
+        sut.update(days: days(Array(repeating: Double(Mood.great.rawValue), count: week)), animated: false)
+        sut.layoutIfNeeded()
+
+        let tallest = sut.bars.map { $0.path?.boundingBox.height ?? 0 }.max() ?? 0
+        XCTAssertGreaterThan(tallest, chartSize.height * minimumPlotShare)
     }
 
     func testVoiceOverSummarizesTheAverageMood() {

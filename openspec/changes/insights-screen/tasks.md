@@ -17,10 +17,10 @@
 
 ## 4. UI test and checks
 
-- [ ] 4.1 Write `InsightsUITests` (launch with `-uiTesting -seedSampleData`, open Insights, chart and streak exist, select 30 days, chart label mentions 30 days) and verify it passes
-- [ ] 4.2 Capture light, dark and largest Dynamic Type screenshots in the simulator and check the layout by eye
-- [ ] 4.3 Run the full suite with coverage; verify it passes and coverage stays above 50%
-- [ ] 4.4 Run `openspec validate insights-screen --strict`; verify it passes
+- [x] 4.1 Write `InsightsUITests` (launch with `-uiTesting -seedSampleData`, open Insights, chart and streak exist, select 30 days, chart label mentions 30 days) and verify it passes
+- [x] 4.2 Capture light, dark and largest Dynamic Type screenshots in the simulator and check the layout by eye
+- [x] 4.3 Run the full suite with coverage; verify it passes and coverage stays above 50%
+- [x] 4.4 Run `openspec validate insights-screen --strict`; verify it passes
 
 ## Workflow follow-up
 

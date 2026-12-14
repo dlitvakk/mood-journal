@@ -6,6 +6,8 @@ final class InsightsViewControllerTests: XCTestCase {
     private var cancellables = Set<AnyCancellable>()
     private let queue = DispatchQueue(label: "insights.view-controller.tests")
     private let calendar = TestSupport.calendar
+    private let phoneScreen = CGRect(x: 0, y: 0, width: 390, height: 844)
+    private let stateTimeout: TimeInterval = 2
 
     override func tearDown() {
         cancellables.removeAll()
@@ -28,14 +30,14 @@ final class InsightsViewControllerTests: XCTestCase {
         trackForMemoryLeaks(sut)
         trackForMemoryLeaks(viewModel)
         sut.loadViewIfNeeded()
-        sut.view.frame = CGRect(x: 0, y: 0, width: 390, height: 844)
+        sut.view.frame = phoneScreen
         return Fixture(sut: sut, viewModel: viewModel, repository: repository)
     }
 
     private func waitUntil(_ viewModel: InsightsViewModel, _ predicate: @escaping (InsightsViewModel.State) -> Bool) {
         let reached = expectation(description: "state")
         viewModel.statePublisher.first(where: predicate).sink { _ in reached.fulfill() }.store(in: &cancellables)
-        wait(for: [reached], timeout: 2)
+        wait(for: [reached], timeout: stateTimeout)
         RunLoop.main.run(until: Date())
     }
 
@@ -125,6 +127,13 @@ final class InsightsViewControllerTests: XCTestCase {
                        ["What affects you", "Sleep −1.5", "Sport +1.5"])
     }
 
+    func testDeltaTextRoundsBeforeChoosingTheSign() {
+        XCTAssertEqual(InsightsViewController.deltaText(1.26), "+1.3")
+        XCTAssertEqual(InsightsViewController.deltaText(-0.8), "−0.8")
+        XCTAssertEqual(InsightsViewController.deltaText(-0.04), "0.0")
+        XCTAssertEqual(InsightsViewController.deltaText(0), "0.0")
+    }
+
     func testTagsCardShowsAHintWhenNoTagQualifies() {
         let fixture = makeFixture(entries: [TestSupport.entry(daysAgo: 0, tags: [.work])])
 
@@ -139,7 +148,7 @@ final class InsightsViewControllerTests: XCTestCase {
         waitUntil(fixture.viewModel, isLoaded)
         let period = try XCTUnwrap(view("insights.period", in: fixture.sut, as: UISegmentedControl.self))
 
-        period.selectedSegmentIndex = 1
+        period.selectedSegmentIndex = InsightsViewModel.Period.allCases.firstIndex(of: .month)!
         period.sendActions(for: .valueChanged)
         waitUntil(fixture.viewModel) { if case .loaded(let summary) = $0 { return summary.period == .month }; return false }
 

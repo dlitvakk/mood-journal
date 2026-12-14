@@ -88,14 +88,18 @@ final class InsightsViewController: UIViewController {
     }
 
     private func configureCards() {
-        let chartCard = makeCard(arrangedSubviews: [chart])
-        chart.heightAnchor.constraint(equalToConstant: Self.chartHeight).isActive = true
+        let chartCard = UIStackView()
+        fill(chartCard, with: [chart], isAccessibilityElement: false)
+        // Below required, so a hidden stack can collapse it to zero without a constraint conflict.
+        let chartHeight = chart.heightAnchor.constraint(equalToConstant: Self.chartHeight)
+        chartHeight.priority = .required - 1
+        chartHeight.isActive = true
 
         streakValue.font = .rounded(.title2, weight: .semibold)
         streakValue.adjustsFontForContentSizeCategory = true
         streakValue.textColor = Theme.textPrimary
         streakValue.numberOfLines = 0
-        fill(streakCard, with: [makeCaption("🔥 Streak"), streakValue])
+        fill(streakCard, with: [makeCaption("🔥 Streak"), streakValue], isAccessibilityElement: true)
         streakCard.accessibilityIdentifier = "insights.streak"
 
         topMoodValue.font = .rounded(.title3, weight: .semibold)
@@ -109,7 +113,7 @@ final class InsightsViewController: UIViewController {
         let topMoodRow = UIStackView(arrangedSubviews: [topMoodMascot, topMoodText])
         topMoodRow.spacing = Theme.Spacing.s
         topMoodRow.alignment = .center
-        fill(topMoodCard, with: [topMoodRow])
+        fill(topMoodCard, with: [topMoodRow], isAccessibilityElement: true)
         topMoodCard.accessibilityIdentifier = "insights.topMood"
 
         cardsRow.spacing = Theme.Spacing.l
@@ -125,8 +129,7 @@ final class InsightsViewController: UIViewController {
         tagsTitle.textColor = Theme.textPrimary
         tagsTitle.numberOfLines = 0
         tagsTitle.accessibilityTraits.insert(.header)
-        fill(tagsCard, with: [tagsTitle, tagRows])
-        tagsCard.isAccessibilityElement = false
+        fill(tagsCard, with: [tagsTitle, tagRows], isAccessibilityElement: false)
         tagsCard.accessibilityIdentifier = "insights.tags"
 
         [chartCard, cardsRow, tagsCard].forEach(content.addArrangedSubview)
@@ -191,10 +194,15 @@ final class InsightsViewController: UIViewController {
         cardsRow.axis = traitCollection.preferredContentSizeCategory.isAccessibilityCategory ? .vertical : .horizontal
     }
 
+    static func deltaText(_ delta: Double) -> String {
+        let tenths = (delta * 10).rounded()
+        let sign = tenths > 0 ? "+" : tenths < 0 ? "−" : ""
+        return "\(sign)\(String(format: "%.1f", abs(tenths) / 10))"
+    }
+
     private func makeTagRow(_ impact: TagImpact) -> UILabel {
-        let sign = impact.delta >= 0 ? "+" : "−"
         let label = UILabel()
-        label.text = "\(impact.tag.title) \(sign)\(String(format: "%.1f", abs(impact.delta)))"
+        label.text = "\(impact.tag.title) \(Self.deltaText(impact.delta))"
         label.font = .rounded(.body, weight: .medium)
         label.adjustsFontForContentSizeCategory = true
         label.textColor = impact.delta >= 0 ? Mood.good.color : Mood.awful.color
@@ -212,14 +220,7 @@ final class InsightsViewController: UIViewController {
         return label
     }
 
-    private func makeCard(arrangedSubviews: [UIView]) -> UIStackView {
-        let card = UIStackView()
-        fill(card, with: arrangedSubviews)
-        card.isAccessibilityElement = false
-        return card
-    }
-
-    private func fill(_ card: UIStackView, with views: [UIView]) {
+    private func fill(_ card: UIStackView, with views: [UIView], isAccessibilityElement: Bool) {
         card.axis = .vertical
         card.spacing = Theme.Spacing.s
         card.isLayoutMarginsRelativeArrangement = true
@@ -227,7 +228,7 @@ final class InsightsViewController: UIViewController {
                                               bottom: Theme.Spacing.l, trailing: Theme.Spacing.l)
         card.backgroundColor = Theme.card
         card.layer.cornerRadius = Theme.Radius.card
-        card.isAccessibilityElement = true
+        card.isAccessibilityElement = isAccessibilityElement
         views.forEach(card.addArrangedSubview)
     }
 
@@ -236,9 +237,9 @@ final class InsightsViewController: UIViewController {
         mascot.isAccessibilityElement = false
         mascot.setVisible(false)
         mascot.preview(mood: nil)
-        NSLayoutConstraint.activate([
-            mascot.widthAnchor.constraint(equalToConstant: size),
-            mascot.heightAnchor.constraint(equalToConstant: size)
-        ])
+        let constraints = [mascot.widthAnchor.constraint(equalToConstant: size),
+                           mascot.heightAnchor.constraint(equalToConstant: size)]
+        constraints.forEach { $0.priority = .required - 1 }
+        NSLayoutConstraint.activate(constraints)
     }
 }

@@ -4,10 +4,15 @@ final class MoodChartView: UIView {
     private static let maxMood = Double(Mood.great.rawValue)
     private static let maxLabelledDays = 7
     private static let growDuration: CFTimeInterval = 0.35
+    private static let weekdayTemplate = "EEEEE"
+    private static let monthGap: CGFloat = 3
+    private static let emptyOutlineAlpha: CGFloat = 0.5
+    private static let emptyOutlineWidth: CGFloat = 1
+    private static let emptyOutlineDash: [NSNumber] = [4, 4]
 
     private(set) var bars: [CAShapeLayer] = []
     private var days: [DayAverage] = []
-    private var labels: [UILabel] = []
+    private(set) var weekdayLabels: [UILabel] = []
     private var growOnNextLayout = false
     private let reduceMotion: () -> Bool
     private let weekdayFormatter: DateFormatter
@@ -17,14 +22,15 @@ final class MoodChartView: UIView {
         weekdayFormatter = DateFormatter()
         weekdayFormatter.calendar = calendar
         weekdayFormatter.timeZone = calendar.timeZone
-        weekdayFormatter.setLocalizedDateFormatFromTemplate("EEEEE")
+        weekdayFormatter.setLocalizedDateFormatFromTemplate(Self.weekdayTemplate)
         super.init(frame: .zero)
         isAccessibilityElement = true
         accessibilityIdentifier = "insights.chart"
         accessibilityTraits = .image
         // Weekday letters are decoration (VoiceOver reads the summary); larger sizes would squeeze out the bars.
         maximumContentSizeCategory = .extraExtraExtraLarge
-        registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (view: MoodChartView, _) in
+        registerForTraitChanges([UITraitUserInterfaceStyle.self, UITraitPreferredContentSizeCategory.self]) {
+            (view: MoodChartView, _) in
             view.setNeedsLayout()
         }
     }
@@ -35,11 +41,11 @@ final class MoodChartView: UIView {
     func update(days: [DayAverage], animated: Bool) {
         self.days = days
         bars.forEach { $0.removeFromSuperlayer() }
-        labels.forEach { $0.removeFromSuperview() }
+        weekdayLabels.forEach { $0.removeFromSuperview() }
         bars = days.map { _ in CAShapeLayer() }
         bars.forEach(layer.addSublayer)
-        labels = days.count <= Self.maxLabelledDays ? days.map(makeLabel) : []
-        labels.forEach(addSubview)
+        weekdayLabels = days.count <= Self.maxLabelledDays ? days.map(makeLabel) : []
+        weekdayLabels.forEach(addSubview)
         accessibilityLabel = Self.summary(of: days)
         growOnNextLayout = animated && !reduceMotion()
         setNeedsLayout()
@@ -48,11 +54,11 @@ final class MoodChartView: UIView {
     override func layoutSubviews() {
         super.layoutSubviews()
         guard !days.isEmpty else { return }
-        let labelHeight = labels.first.map { ceil($0.font.lineHeight) + Theme.Spacing.s } ?? 0
+        let labelHeight = weekdayLabels.first.map { ceil($0.font.lineHeight) + Theme.Spacing.s } ?? 0
         let plot = CGRect(x: 0, y: 0, width: bounds.width, height: max(0, bounds.height - labelHeight))
-        let gap: CGFloat = days.count <= Self.maxLabelledDays ? Theme.Spacing.m : 3
+        let gap: CGFloat = days.count <= Self.maxLabelledDays ? Theme.Spacing.m : Self.monthGap
         let barWidth = max(1, (plot.width - gap * CGFloat(days.count - 1)) / CGFloat(days.count))
-        let emptyStroke = Theme.textSecondary.withAlphaComponent(0.5).resolvedColor(with: traitCollection).cgColor
+        let emptyStroke = Theme.textSecondary.withAlphaComponent(Self.emptyOutlineAlpha).resolvedColor(with: traitCollection).cgColor
 
         CATransaction.begin()
         CATransaction.setDisableActions(true)
@@ -71,16 +77,16 @@ final class MoodChartView: UIView {
                 bar.lineDashPattern = nil
             } else {
                 bar.path = UIBezierPath(roundedRect: CGRect(x: 0, y: 0, width: barWidth, height: plot.height)
-                    .insetBy(dx: 0.5, dy: 0.5), cornerRadius: radius).cgPath
+                    .insetBy(dx: Self.emptyOutlineWidth / 2, dy: Self.emptyOutlineWidth / 2), cornerRadius: radius).cgPath
                 bar.fillColor = nil
                 bar.strokeColor = emptyStroke
-                bar.lineWidth = 1
-                bar.lineDashPattern = [4, 4]
+                bar.lineWidth = Self.emptyOutlineWidth
+                bar.lineDashPattern = Self.emptyOutlineDash
             }
         }
         CATransaction.commit()
 
-        for (index, label) in labels.enumerated() {
+        for (index, label) in weekdayLabels.enumerated() {
             let x = CGFloat(index) * (barWidth + gap)
             label.frame = CGRect(x: x, y: plot.maxY + Theme.Spacing.s / 2, width: barWidth, height: labelHeight)
         }

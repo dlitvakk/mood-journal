@@ -2,7 +2,7 @@
 
 ## 1. Project wiring
 
-- [x] 1.1 Add empty `InsightsViewController.swift`, `MoodChartView.swift` and the three test files, regenerate the project keeping `LastUpgradeCheck`; verify the build succeeds
+- [x] 1.1 Add empty `InsightsViewController.swift`, `MoodChartView.swift` and the three test files, add them to the project by hand next to their sibling files (a teammate added files by hand, so regenerating would rewrite their entries); verify the build succeeds
 
 ## 2. Chart
 

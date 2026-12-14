@@ -30,7 +30,8 @@ final class MoodChartViewTests: XCTestCase {
         sut.layoutIfNeeded()
 
         XCTAssertEqual(sut.bars.count, week)
-        XCTAssertEqual(sut.bars.filter(isDashed).count, 2)
+        let emptyDays = 2
+        XCTAssertEqual(sut.bars.filter(isDashed).count, emptyDays)
         XCTAssertTrue(sut.bars.filter(isDashed).allSatisfy { $0.fillColor == nil })
     }
 
@@ -70,6 +71,42 @@ final class MoodChartViewTests: XCTestCase {
 
         let tallest = sut.bars.map { $0.path?.boundingBox.height ?? 0 }.max() ?? 0
         XCTAssertGreaterThan(tallest, chartSize.height * minimumPlotShare)
+    }
+
+    func testWeekdayLabelsGrowWhenTheTextSizeChanges() {
+        let sut = makeSUT(trackingLeaks: false)
+        let window = UIWindow(frame: chartSize)
+        window.traitOverrides.preferredContentSizeCategory = .extraSmall
+        window.addSubview(sut)
+        window.isHidden = false
+        addTeardownBlock { window.isHidden = true }
+        sut.update(days: days(Array(repeating: Double(Mood.good.rawValue), count: week)), animated: false)
+        sut.layoutIfNeeded()
+
+        window.traitOverrides.preferredContentSizeCategory = .extraExtraExtraLarge
+        sut.layoutIfNeeded()
+
+        let label = try? XCTUnwrap(sut.weekdayLabels.first)
+        XCTAssertGreaterThanOrEqual(label?.frame.height ?? 0, label?.font.lineHeight ?? .infinity)
+    }
+
+    func testBarsGrowWhenAnimatedAndMotionIsAllowed() {
+        let sut = MoodChartView(calendar: calendar, reduceMotion: { false })
+        sut.frame = chartSize
+
+        sut.update(days: days([3, 4]), animated: true)
+        sut.layoutIfNeeded()
+
+        XCTAssertTrue(sut.bars.allSatisfy { $0.animation(forKey: "grow") != nil })
+    }
+
+    func testBarsDoNotAnimateWithReduceMotion() {
+        let sut = makeSUT()
+
+        sut.update(days: days([3, 4]), animated: true)
+        sut.layoutIfNeeded()
+
+        XCTAssertTrue(sut.bars.allSatisfy { $0.animation(forKey: "grow") == nil })
     }
 
     func testVoiceOverSummarizesTheAverageMood() {

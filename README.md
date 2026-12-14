@@ -83,4 +83,4 @@ GitHub Actions runs the unit and UI tests on a macOS runner for every pull reque
 
 ## Team and plan
 
-The work is split vertically between four students, each owning a feature from UI to tests. See [PLAN.md](PLAN.md).
+The work is split vertically between four students, each owning a feature from UI to tests. See [PLAN.md](PLAN.md) for the plan and [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for who did what.

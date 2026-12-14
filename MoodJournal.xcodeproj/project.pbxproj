@@ -14,8 +14,10 @@
 		290DBBCD1817C080AF60F100 /* AppDependenciesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C400FDDF2A8FF0A532A85B4 /* AppDependenciesTests.swift */; };
 		31A12979F6EA7E7C709A5DCD /* InMemoryMoodRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EFD4BD9F77F6F868E43B7B6 /* InMemoryMoodRepository.swift */; };
 		366242B9F3317576AB06E7EE /* ModelsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72EF5DAE63BB192FFD370B7F /* ModelsTests.swift */; };
+		36FE2D9756654FE2A37972D4 /* MoodPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51B5A19824E8457C92EF920C /* MoodPickerView.swift */; };
 		39337FA5C2BD1B829FB2981D /* ThemeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4FC82C7D61EF362AE79C48 /* ThemeTests.swift */; };
 		4242036104CDA0E9539BA7A5 /* TestHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 307A4853C30CB40633CC2F78 /* TestHelpers.swift */; };
+		43280A2E26FF49D2B3CA7085 /* MoodPickerViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44D7F6A39FF644EBBF273415 /* MoodPickerViewTests.swift */; };
 		43CD7957A852677EACCDBA4F /* SettingsTestDoubles.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11225080F27DBBB0C28980A /* SettingsTestDoubles.swift */; };
 		4FC5984658D8DCBA9AC82F8B /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11DB9A2D1B9CE4ED6C25A187 /* SceneDelegate.swift */; };
 		5371C12EFB63A46650A6ECB3 /* PlaceholderViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A054F215DB36F6E8A9CAA5FF /* PlaceholderViewControllerTests.swift */; };
@@ -79,9 +81,11 @@
 		30DB00DA12F1B7B8820C20E4 /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
 		338C0F24A2CCD62A90D584C6 /* SettingsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsUITests.swift; sourceTree = "<group>"; };
 		3C400FDDF2A8FF0A532A85B4 /* AppDependenciesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDependenciesTests.swift; sourceTree = "<group>"; };
+		44D7F6A39FF644EBBF273415 /* MoodPickerViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodPickerViewTests.swift; sourceTree = "<group>"; };
 		4EAE3BD80AD794096E1615BC /* MoodJournalTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MoodJournalTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4EFD4BD9F77F6F868E43B7B6 /* InMemoryMoodRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InMemoryMoodRepository.swift; sourceTree = "<group>"; };
 		53DD3B528E8D9A30467CB476 /* InsightsCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsCalculatorTests.swift; sourceTree = "<group>"; };
+		51B5A19824E8457C92EF920C /* MoodPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodPickerView.swift; sourceTree = "<group>"; };
 		5697F92164CFA938B2C5B881 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		582FD6FAF91D25304F2E0ABF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		5C103BC4FA532A2A3F2212B7 /* Mood.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mood.swift; sourceTree = "<group>"; };
@@ -229,6 +233,7 @@
 			isa = PBXGroup;
 			children = (
 				7967A441DC313D86BE5E5D4B /* Mood+UI.swift */,
+				51B5A19824E8457C92EF920C /* MoodPickerView.swift */,
 				8E0D628CE50C5BCD0DD72685 /* PlaceholderViewController.swift */,
 				5697F92164CFA938B2C5B881 /* Theme.swift */,
 			);
@@ -252,6 +257,7 @@
 				62421AD0547E9BE8912C8077 /* InMemoryMoodRepositoryTests.swift */,
 				53DD3B528E8D9A30467CB476 /* InsightsCalculatorTests.swift */,
 				72EF5DAE63BB192FFD370B7F /* ModelsTests.swift */,
+				44D7F6A39FF644EBBF273415 /* MoodPickerViewTests.swift */,
 				921730EDEDBA79669A7B3128 /* MoodRepositoryDefaultsTests.swift */,
 				6BF55BD975C4276017DD4B32 /* NotificationSchedulerTests.swift */,
 				A054F215DB36F6E8A9CAA5FF /* PlaceholderViewControllerTests.swift */,
@@ -390,6 +396,7 @@
 				1ABA4BD520184218BC73C891 /* InMemoryMoodRepositoryTests.swift in Sources */,
 				E7D9A0509068D7D59B7BE36E /* InsightsCalculatorTests.swift in Sources */,
 				366242B9F3317576AB06E7EE /* ModelsTests.swift in Sources */,
+				43280A2E26FF49D2B3CA7085 /* MoodPickerViewTests.swift in Sources */,
 				0BD631D66B4F5B10680EE546 /* MoodRepositoryDefaultsTests.swift in Sources */,
 				CAB248464DE04A50526465C3 /* NotificationSchedulerTests.swift in Sources */,
 				5371C12EFB63A46650A6ECB3 /* PlaceholderViewControllerTests.swift in Sources */,
@@ -417,6 +424,7 @@
 				170F601E4DFDFADD39E16E40 /* Mood+UI.swift in Sources */,
 				DC279603CFD78AE5A9B02769 /* Mood.swift in Sources */,
 				D59E9387E5CCC95C2916A49A /* MoodEntry.swift in Sources */,
+				36FE2D9756654FE2A37972D4 /* MoodPickerView.swift in Sources */,
 				BB518F830BE247417395F3CE /* MoodRepository.swift in Sources */,
 				A18A08A8C329BAE84E988496 /* MoodTag.swift in Sources */,
 				845B8E86520D20CF0E598776 /* NotificationScheduling.swift in Sources */,

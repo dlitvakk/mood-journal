@@ -31,7 +31,9 @@ enum Theme {
 
 extension UIFont {
     static func rounded(_ style: UIFont.TextStyle, weight: UIFont.Weight = .regular) -> UIFont {
-        let base = UIFont.preferredFont(forTextStyle: style)
+        // UIFontMetrics scales from the default size; starting from the user's size would scale twice.
+        let base = UIFont.preferredFont(forTextStyle: style,
+                                        compatibleWith: UITraitCollection(preferredContentSizeCategory: .large))
         let descriptor = UIFont.systemFont(ofSize: base.pointSize, weight: weight)
             .fontDescriptor.withDesign(.rounded) ?? base.fontDescriptor
         return UIFontMetrics(forTextStyle: style).scaledFont(for: UIFont(descriptor: descriptor, size: base.pointSize))

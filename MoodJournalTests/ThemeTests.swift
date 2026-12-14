@@ -7,6 +7,18 @@ final class ThemeTests: XCTestCase {
     private let dark = UITraitCollection(userInterfaceStyle: .dark)
     private let minimumContrast: CGFloat = 4.5
 
+    func testRoundedFontMatchesTheSystemSizeAtEveryTextSize() {
+        // UIFontMetrics follows its own curve, so it lands near the system size rather than on it.
+        let tolerance = 0.15
+        let categories: [UIContentSizeCategory] = [.extraSmall, .large, .accessibilityExtraExtraExtraLarge]
+        for category in categories {
+            let traits = UITraitCollection(preferredContentSizeCategory: category)
+            let system = UIFont.preferredFont(forTextStyle: .body, compatibleWith: traits).pointSize
+            XCTAssertEqual(UIFont.rounded(.body, compatibleWith: traits).pointSize, system,
+                           accuracy: system * tolerance, "\(category.rawValue)")
+        }
+    }
+
     private func components(_ color: UIColor, _ traits: UITraitCollection) -> (r: CGFloat, g: CGFloat, b: CGFloat) {
         var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
         color.resolvedColor(with: traits).getRed(&red, green: &green, blue: &blue, alpha: &alpha)

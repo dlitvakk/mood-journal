@@ -13,6 +13,7 @@ final class SettingsRowCell: UITableViewCell {
 
         titleLabel.text = title
         titleLabel.font = .rounded(.body)
+        titleLabel.textColor = Theme.textPrimary
         titleLabel.adjustsFontForContentSizeCategory = true
         titleLabel.numberOfLines = 0
         control.setContentHuggingPriority(.required, for: .horizontal)

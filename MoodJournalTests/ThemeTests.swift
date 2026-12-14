@@ -56,4 +56,30 @@ final class ThemeTests: XCTestCase {
                                         "on-accent on accent, \(name)")
         }
     }
+
+    func testPaletteFollowsTheFigmaMockups() {
+        XCTAssertEqual(hex(Theme.background, light), "#F6F1FA")
+        XCTAssertEqual(hex(Theme.card, light), "#FFFFFF")
+        XCTAssertEqual(hex(Theme.textPrimary, light), "#2F2A4A")
+        XCTAssertEqual(hex(Theme.textSecondary, light), "#6B6789")
+        XCTAssertEqual(hex(Theme.background, dark), "#25274A")
+        XCTAssertEqual(hex(Theme.card, dark), "#2C2B42")
+        XCTAssertEqual(hex(Theme.textPrimary, dark), "#F1EEFF")
+        XCTAssertEqual(hex(Theme.textSecondary, dark), "#B5B0D6")
+    }
+
+    func testDestructiveColorIsDeeperRedInLightAndSofterInDark() {
+        XCTAssertEqual(hex(Theme.destructive, light), "#D70015")
+        XCTAssertEqual(hex(Theme.destructive, dark), "#FF6B6B")
+    }
+
+    func testTextAndDestructiveColorsAreReadableOnTheBackgroundAndTheCardInBothAppearances() {
+        let colors = [("primary", Theme.textPrimary), ("secondary", Theme.textSecondary), ("destructive", Theme.destructive)]
+        for (name, color) in colors {
+            for (mode, traits) in [("light", light), ("dark", dark)] {
+                XCTAssertGreaterThanOrEqual(contrast(color, Theme.background, traits), minimumContrast, "\(name) on background, \(mode)")
+                XCTAssertGreaterThanOrEqual(contrast(color, Theme.card, traits), minimumContrast, "\(name) on card, \(mode)")
+            }
+        }
+    }
 }

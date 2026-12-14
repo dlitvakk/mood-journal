@@ -47,6 +47,15 @@ final class TabBarController: UITabBarController {
     private func wrap(_ root: UIViewController, symbol: String, id: String) -> UINavigationController {
         let navigation = UINavigationController(rootViewController: root)
         navigation.navigationBar.prefersLargeTitles = true
+        let standard = UINavigationBarAppearance()
+        let scrollEdge = UINavigationBarAppearance()
+        scrollEdge.configureWithTransparentBackground()
+        for appearance in [standard, scrollEdge] {
+            appearance.titleTextAttributes = [.foregroundColor: Theme.textPrimary]
+            appearance.largeTitleTextAttributes = [.foregroundColor: Theme.textPrimary]
+        }
+        navigation.navigationBar.standardAppearance = standard
+        navigation.navigationBar.scrollEdgeAppearance = scrollEdge
         let icon = Self.iconNames[id].flatMap { UIImage(named: $0) } ?? UIImage(systemName: symbol)
         navigation.tabBarItem = UITabBarItem(title: root.title, image: icon, selectedImage: nil)
         navigation.tabBarItem.accessibilityIdentifier = id

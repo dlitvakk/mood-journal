@@ -133,7 +133,7 @@ final class SettingsViewController: UITableViewController {
         content.text = "Delete all entries"
         content.textProperties.font = .rounded(.body)
         content.textProperties.adjustsFontForContentSizeCategory = true
-        content.textProperties.color = .systemRed
+        content.textProperties.color = Theme.destructive
         content.textProperties.alignment = .center
         cell.contentConfiguration = content
         cell.backgroundColor = Theme.card
@@ -144,6 +144,10 @@ final class SettingsViewController: UITableViewController {
 
     override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
         Section(rawValue: section) == .data ? "Removes every mood entry from this device." : nil
+    }
+
+    override func tableView(_ tableView: UITableView, willDisplayFooterView view: UIView, forSection section: Int) {
+        (view as? UITableViewHeaderFooterView)?.textLabel?.textColor = Theme.textSecondary
     }
 
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {

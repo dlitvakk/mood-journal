@@ -207,4 +207,24 @@ final class SettingsViewControllerTests: XCTestCase {
         XCTAssertEqual(sut.titleLabel.numberOfLines, 0)
         XCTAssertTrue(sut.titleLabel.adjustsFontForContentSizeCategory)
     }
+
+    func testScreenUsesTheAppPalette() {
+        let fixture = makeFixture(reminder: ReminderSettings(isEnabled: true, time: .evening))
+        XCTAssertEqual(fixture.sut.tableView.backgroundColor, Theme.background)
+        let rowCell = cell(fixture.sut, 0, 0) as? SettingsRowCell
+        XCTAssertEqual(rowCell?.backgroundColor, Theme.card)
+        XCTAssertEqual(rowCell?.titleLabel.textColor, Theme.textPrimary)
+        XCTAssertEqual(reminderSwitch(fixture.sut)?.onTintColor, Theme.accent)
+        let deleteCell = cell(fixture.sut, 1, 0)
+        XCTAssertEqual(deleteCell.backgroundColor, Theme.card)
+        XCTAssertEqual((deleteCell.contentConfiguration as? UIListContentConfiguration)?.textProperties.color, Theme.destructive)
+    }
+
+    func testFooterUsesTheSecondaryTextColor() {
+        let fixture = makeFixture()
+        let footer = UITableViewHeaderFooterView()
+        footer.textLabel?.text = "Removes every mood entry from this device."
+        fixture.sut.tableView.delegate?.tableView?(fixture.sut.tableView, willDisplayFooterView: footer, forSection: 1)
+        XCTAssertEqual(footer.textLabel?.textColor, Theme.textSecondary)
+    }
 }

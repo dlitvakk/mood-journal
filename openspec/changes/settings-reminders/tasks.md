@@ -29,10 +29,10 @@
 
 ## 6. Match the Figma style
 
-- [ ] 6.1 Write the tests first: the palette resolves to the agreed light and dark values, every text, accent and destructive color has at least 4.5:1 against the background and the card color in both appearances, the navigation bar title color is the primary text color, the placeholder uses the secondary text color, and the Settings rows, footer, switch and delete title use the palette tokens; see them fail
-- [ ] 6.2 Add `Theme.textPrimary`, `Theme.textSecondary` and `Theme.destructive`, change `Theme.background` and `Theme.card`, set the navigation title color and use the tokens in the Settings screen and the placeholder; verify the tests pass
-- [ ] 6.3 Run the full suite, then look at Settings and a placeholder tab in light and dark mode on the simulator and compare them with the Figma Today mockups; verify the colors and contrast match and nothing is unreadable
-- [ ] 6.4 Run `openspec validate settings-reminders --strict`; verify it passes
+- [x] 6.1 Write the tests first: the palette resolves to the agreed light and dark values, every text, accent and destructive color has at least 4.5:1 against the background and the card color in both appearances, the navigation bar title color is the primary text color, the placeholder uses the secondary text color, and the Settings rows, footer, switch and delete title use the palette tokens; see them fail
+- [x] 6.2 Add `Theme.textPrimary`, `Theme.textSecondary` and `Theme.destructive`, change `Theme.background` and `Theme.card`, set the navigation title color and use the tokens in the Settings screen and the placeholder; verify the tests pass
+- [x] 6.3 Run the full suite, then look at Settings and a placeholder tab in light and dark mode on the simulator and compare them with the Figma Today mockups; verify the colors and contrast match and nothing is unreadable
+- [x] 6.4 Run `openspec validate settings-reminders --strict`; verify it passes
 
 ## Workflow follow-up
 

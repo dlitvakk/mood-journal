@@ -67,4 +67,15 @@ final class TabBarControllerTests: XCTestCase {
         XCTAssertTrue(root is SettingsViewController)
         XCTAssertEqual(root?.title, "Settings")
     }
+
+    func testNavigationTitlesUseThePrimaryTextColor() {
+        let sut = makeSUT()
+        let bars = sut.viewControllers?.compactMap { ($0 as? UINavigationController)?.navigationBar } ?? []
+        XCTAssertEqual(bars.count, 4)
+        for bar in bars {
+            XCTAssertEqual(bar.standardAppearance.largeTitleTextAttributes[.foregroundColor] as? UIColor, Theme.textPrimary)
+            XCTAssertEqual(bar.scrollEdgeAppearance?.largeTitleTextAttributes[.foregroundColor] as? UIColor, Theme.textPrimary)
+            XCTAssertEqual(bar.standardAppearance.titleTextAttributes[.foregroundColor] as? UIColor, Theme.textPrimary)
+        }
+    }
 }

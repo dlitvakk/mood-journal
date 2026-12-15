@@ -33,9 +33,11 @@ final class TabBarController: UITabBarController {
     }
 
     private func makeInsights() -> UIViewController {
-        wrap(PlaceholderViewController(title: "Insights", symbolName: "chart.bar.xaxis",
-                                       message: "Mood patterns will live here."),
-             symbol: "chart.bar.xaxis", id: "tab.insights")
+        let viewModel = InsightsViewModel(repository: dependencies.repository,
+                                          calculator: InsightsCalculator(calendar: dependencies.calendar),
+                                          now: dependencies.now)
+        return wrap(InsightsViewController(viewModel: viewModel, calendar: dependencies.calendar),
+                    symbol: "chart.bar.xaxis", id: "tab.insights")
     }
 
     private func makeSettings() -> UIViewController {

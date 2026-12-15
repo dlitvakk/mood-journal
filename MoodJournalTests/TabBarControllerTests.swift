@@ -68,6 +68,13 @@ final class TabBarControllerTests: XCTestCase {
         XCTAssertEqual(root?.title, "Settings")
     }
 
+    func testInsightsTabShowsTheInsightsScreenNotAPlaceholder() {
+        let sut = makeSUT()
+        let root = (sut.viewControllers?[2] as? UINavigationController)?.viewControllers.first
+        XCTAssertTrue(root is InsightsViewController)
+        XCTAssertEqual(root?.title, "Insights")
+    }
+
     func testNavigationTitlesUseThePrimaryTextColor() {
         let sut = makeSUT()
         let bars = sut.viewControllers?.compactMap { ($0 as? UINavigationController)?.navigationBar } ?? []

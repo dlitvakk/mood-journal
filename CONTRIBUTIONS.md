@@ -9,7 +9,7 @@ Repository: https://github.com/dlitvakk/mood-journal
 | A - Dana Litvak | Foundation, data, Settings and reminders | [Student A](#student-a-foundation-data-settings) |
 | B - Arsenii Klimenko | Today screen and the mascot | [Student B](#student-b-today-screen-and-the-mascot) |
 | C - ? | History and editing | [Student C](#student-c-history-and-editing) |
-| D - ? | Insights and the presentation | [Student D](#student-d-insights-and-the-presentation) |
+| D - Daria Korotych | Insights and the presentation | [Student D](#student-d-insights-and-the-presentation) |
 
 ## Student A: foundation, data, Settings
 
@@ -82,13 +82,29 @@ What I did, in my own words:
 
 ## Student D: Insights and the presentation
 
-Name: to be filled in by Student D
+Name: Daria Korotych (GitHub: Daria-Korotych)
 
 | Task | What | Status | Pull request |
 |---|---|---|---|
-| D1 | `InsightsCalculator`, pure logic | | |
-| D2 | Insights screen | | |
-| D3 | UI test | | |
-| D4 | Presentation | | |
+| D1 | `InsightsCalculator`, pure logic: daily averages, streak, most frequent mood, tag impact | Done | [#12](https://github.com/dlitvakk/mood-journal/pull/12) |
+| D2 | `InsightsViewModel` with background computation | Done | [#14](https://github.com/dlitvakk/mood-journal/pull/14) |
+| D2 | Insights screen: `InsightsViewController`, `MoodChartView`, summary cards, empty state, tab wiring | Done | [#17](https://github.com/dlitvakk/mood-journal/pull/17) |
+| D3 | UI test: chart and streak with sample data, switch to 30 days | Done | [#17](https://github.com/dlitvakk/mood-journal/pull/17) |
+| D4 | Presentation | In progress | |
 
-What I did, in my own words:
+### Work beyond the plan
+
+| What | Pull request |
+|---|---|
+| Fix in the shared `Theme.swift`: `UIFont.rounded` scaled text twice at accessibility sizes (about three times too large, Settings too); now tested across text sizes | [#17](https://github.com/dlitvakk/mood-journal/pull/17) |
+| Daylight-saving fix: in time zones where clocks skip midnight (America/Santiago) the streak reset and earlier chart days went empty | [#12](https://github.com/dlitvakk/mood-journal/pull/12) |
+| Archiving the finished OpenSpec changes into the main specs | [#13](https://github.com/dlitvakk/mood-journal/pull/13), [#16](https://github.com/dlitvakk/mood-journal/pull/16), [#18](https://github.com/dlitvakk/mood-journal/pull/18) |
+
+### Quality record
+
+- Every change was planned in OpenSpec (proposal, specs, design, tasks) and built test first; each new test was seen to fail before the code was written.
+- 60 tests: `InsightsCalculatorTests` (27), `InsightsViewModelTests` (9), `InsightsViewControllerTests` (11), `MoodChartViewTests` (10), `InsightsUITests` (1), plus one case each in `ThemeTests` and `TabBarControllerTests`. `InsightsCalculator.swift` is at 100% line coverage; app coverage was 97.6% when #17 merged.
+- Statistics are computed on a private serial queue and delivered on main; a test suspends that queue to prove nothing is computed on the main thread. The controller, its ViewModel and the chart have `trackForMemoryLeaks` tests.
+- Checked by eye in light and dark mode and at the largest Dynamic Type size.
+
+What I did, in my own words: I built the Insights tab, which turns the mood entries into a 7 or 30 day chart, the current streak, the most frequent mood and the tags that go with better or worse days. I kept the statistics in a small pure calculator so they are easy to test, and moved the computation off the main thread so the screen stays smooth. Reviews and screenshots helped me find and fix bugs with daylight saving, out-of-order results and very large text.

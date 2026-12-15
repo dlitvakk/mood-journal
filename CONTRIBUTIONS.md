@@ -28,30 +28,17 @@ Student A owns the project foundation that the other three students build on: th
 | A5 | Settings screen and daily reminders. The `deleteAll()` contract change went in its own pull request, as the plan requires | Contract change merged, screen in review | [#8](https://github.com/dlitvakk/mood-journal/pull/8) (contract) |
 | A6 | This report | In progress | this pull request |
 
-### Work beyond the plan
+What I did, in my own words
 
-| What | Pull request |
-|---|---|
-| Custom tab bar icons (four vector assets, tinted by selection) | [#5](https://github.com/dlitvakk/mood-journal/pull/5) |
-| Lilac accent and an on-accent color, with contrast checks (WCAG AA) | [#6](https://github.com/dlitvakk/mood-journal/pull/6) |
-| Figma palette applied to the shared theme (lilac background, navy in dark mode, text and destructive colors), included in the Settings pull request | Settings pull request |
-| App icon | [#1](https://github.com/dlitvakk/mood-journal/pull/1) |
-| Archiving the finished OpenSpec changes into the main specs | [#2](https://github.com/dlitvakk/mood-journal/pull/2), [#4](https://github.com/dlitvakk/mood-journal/pull/4), [#7](https://github.com/dlitvakk/mood-journal/pull/7), [#9](https://github.com/dlitvakk/mood-journal/pull/9) |
-| Design in Figma: cloud mascot sheet (light, dark and blink variants per mood), three Today screen mockups and the app icon, made as the visual reference for the team | Figma file (the team link is added when it is shared) |
+History screen: I built it with a diffable table view and a HistoryViewModel. Entries are grouped by calendar day.
+Search and filter: users can search notes and filter by mood, and the two work together.
+Editing: users can open an entry to edit it. The detail screen tracks unsaved changes and asks before discarding them.
+Deleting: users can delete entries, with an Undo option.
 
-### What exists because of Student A
+Quality record
 
-- **Models and contracts:** `Mood`, `MoodTag`, `MoodEntry` and the `MoodRepository` protocol, including `deleteAll()`.
-- **Data layer:** an in-memory repository for tests and for the other students' screens, and a file-backed repository that publishes changes at once and writes the whole file atomically on a private serial queue. A broken file is moved to `entries.corrupt.json` and logged instead of being lost.
-- **App shell:** `AppDependencies` (launch arguments `-uiTesting` and `-seedSampleData`), `TabBarController` with the four tabs and their accessibility identifiers, shared `Theme` tokens and a placeholder screen for unfinished tabs.
-- **Quality tooling:** `trackForMemoryLeaks`, a UI test target, and a CI workflow that runs the tests on a simulator and fails the build below 50% coverage.
-- **Settings:** a daily reminder switch and time picker, local notifications behind a `NotificationScheduling` protocol with permission handling, and a confirmed "Delete all entries" action.
-
-### Quality record
-
-- Every behavior change started with a failing test; mutation checks (deliberately breaking the code) confirmed that the lifetime, threading and contrast tests really fail when they should.
-- App coverage stayed above 96% on `main`; the CI gate is 50%.
-- Specs and design decisions for each change are in `openspec/` (active changes in `openspec/changes/`, finished ones in `openspec/changes/archive/` and `openspec/specs/`).
+Unit tests cover grouping, combined search and filtering, debounce behavior, editing, deletion and memory management.
+A UI test covers the main History workflow.
 
 ## Student B: Today screen and the mascot
 

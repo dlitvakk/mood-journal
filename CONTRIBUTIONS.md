@@ -25,7 +25,7 @@ Student A owns the project foundation that the other three students build on: th
 | A2 | `InMemoryMoodRepository` and `SampleData` (14 days of entries) | Done | [#1](https://github.com/dlitvakk/mood-journal/pull/1) |
 | A3 | `FileMoodRepository`: JSON file, background writes, corrupt-file recovery, `AppDependencies` launch arguments | Done | [#3](https://github.com/dlitvakk/mood-journal/pull/3) |
 | A4 | `trackForMemoryLeaks` and the GitHub Actions workflow with a coverage gate | Done | [#1](https://github.com/dlitvakk/mood-journal/pull/1) |
-| A5 | Settings screen and daily reminders. The `deleteAll()` contract change went in its own pull request, as the plan requires | Contract change merged, screen in review | [#8](https://github.com/dlitvakk/mood-journal/pull/8) (contract), Settings pull request: link to add when it is opened |
+| A5 | Settings screen and daily reminders. The `deleteAll()` contract change went in its own pull request, as the plan requires | Contract change merged, screen in review | [#8](https://github.com/dlitvakk/mood-journal/pull/8) (contract) |
 | A6 | This report | In progress | this pull request |
 
 ### Work beyond the plan

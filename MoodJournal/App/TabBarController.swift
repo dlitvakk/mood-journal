@@ -27,9 +27,13 @@ final class TabBarController: UITabBarController {
     }
 
     private func makeHistory() -> UIViewController {
-        wrap(PlaceholderViewController(title: "History", symbolName: "clock.arrow.circlepath",
-                                       message: "Your past entries will live here."),
-             symbol: "clock.arrow.circlepath", id: "tab.history")
+        let viewModel = HistoryViewModel(repository: dependencies.repository,
+                                         calendar: dependencies.calendar,
+                                         now: dependencies.now)
+        return wrap(HistoryViewController(viewModel: viewModel,
+                                          repository: dependencies.repository,
+                                          calendar: dependencies.calendar),
+                    symbol: "clock.arrow.circlepath", id: "tab.history")
     }
 
     private func makeInsights() -> UIViewController {

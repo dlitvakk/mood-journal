@@ -8,7 +8,7 @@ Repository: https://github.com/dlitvakk/mood-journal
 |---|---|---|
 | A - Dana Litvak | Foundation, data, Settings and reminders | [Student A](#student-a-foundation-data-settings) |
 | B - Arsenii Klimenko | Today screen and the mascot | [Student B](#student-b-today-screen-and-the-mascot) |
-| C - ? | History and editing | [Student C](#student-c-history-and-editing) |
+| C - Kateryna Fedortsova | History and editing | [Student C](#student-c-history-and-editing) |
 | D - Daria Korotych | Insights and the presentation | [Student D](#student-d-insights-and-the-presentation) |
 
 ## Student A: foundation, data, Settings
@@ -69,16 +69,16 @@ What I did, in my own words: I built the Today screen so users can pick a mood, 
 
 ## Student C: History and editing
 
-Name: to be filled in by Student C
+Name:Kateryna Fedortsova (GitHub: k-fedortsova)
 
 | Task | What | Status | Pull request |
 |---|---|---|---|
-| C1 | History screen | | |
-| C2 | Search and filter | | |
-| C3 | Entry details and editing | | |
-| C4 | UI test | | |
+| C1 | History screen | done | [#20](https://github.com/dlitvakk/mood-journal/pull/20) |
+| C2 | Search and filter | done | [#20](https://github.com/dlitvakk/mood-journal/pull/20) |
+| C3 | Entry details and editing | done | [#20](https://github.com/dlitvakk/mood-journal/pull/20) |
+| C4 | UI test | done | [#20](https://github.com/dlitvakk/mood-journal/pull/20) |
 
-What I did, in my own words:
+What I did, in my own words: I implemented the History feature using a diffable table view and a HistoryViewModel. Entries are grouped by calendar day, and users can search notes, filter by mood, open an entry to edit it, and delete entries with an Undo option. The detail screen tracks unsaved changes and asks before discarding them. I added unit tests for grouping, combined search and filtering, debounce behavior, editing, deletion, and memory management, plus a UI test for the main History workflow.
 
 ## Student D: Insights and the presentation
 

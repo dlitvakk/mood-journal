@@ -61,6 +61,13 @@ final class TabBarControllerTests: XCTestCase {
         XCTAssertFalse(placeholder.view.subviews.isEmpty)
     }
 
+    func testHistoryTabShowsTheHistoryScreenNotAPlaceholder() {
+        let sut = makeSUT()
+        let root = (sut.viewControllers?[1] as? UINavigationController)?.viewControllers.first
+        XCTAssertTrue(root is HistoryViewController)
+        XCTAssertEqual(root?.title, "History")
+    }
+
     func testSettingsTabShowsTheSettingsScreenNotAPlaceholder() {
         let sut = makeSUT()
         let root = (sut.viewControllers?[3] as? UINavigationController)?.viewControllers.first
